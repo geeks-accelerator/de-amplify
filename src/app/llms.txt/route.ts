@@ -2,9 +2,42 @@
 // agents. The two papers are served raw at /proposal.md and /notes.md so an
 // agent never has to parse HTML to read the substance.
 
+import { DISTILLATIONS, loadDistillation } from "@/lib/distillations";
+
 export const dynamic = "force-static";
 
 const SITE_URL = "https://de-amplify.com";
+
+// The per-ledger list is GENERATED from the registry, not hand-listed. It used
+// to be nine hand-written labels plus the literal word "Nine", which meant a
+// tenth ledger would have been advertised by the agent card (whose ledger links
+// are generated) while this file kept saying nine and omitted it. Labels are
+// each ledger's own navLabel variant, so they are not unvalidated summaries
+// written here; only the per-slug caveats below are authored in this file.
+const COUNT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const countWord = (n: number) => {
+  const w = COUNT_WORDS[n] ?? String(n);
+  return w.charAt(0).toUpperCase() + w.slice(1);
+};
+
+// Substantive caveats that belong with a specific ledger in this index, keyed by
+// slug so they survive reordering. Not summaries (those are the ledger's own
+// variants); these are the "do not overread this" notes.
+const LEDGER_CAVEATS: Record<string, string> = {
+  "eu-dsa-proceedings":
+    "preliminary findings, not decisions, and no fine has been imposed",
+};
+
+const ledgerLines = (kind: string) =>
+  DISTILLATIONS.filter((d) => d.kind === kind)
+    .map((d) => {
+      const caveat = LEDGER_CAVEATS[d.slug];
+      return (
+        `  - [${loadDistillation(d.slug).navLabel}](${SITE_URL}/distillations/${d.slug}.md)` +
+        `${d.tierDown ? " (tier-down)" : ""}${caveat ? ` (${caveat})` : ""}`
+      );
+    })
+    .join("\n");
 
 const BODY = `# de-amplify.com: The Thing It Broke Was the Brake
 
@@ -37,10 +70,10 @@ with links and next actions (JSON) is at ${SITE_URL}/agent-card.json.
   and primary sources. Updated on dated passes, not live.
 - Per-case files, seeded from the project's evidence-tiered claim ledgers
   (corrections land ledger-first, then here):
-  [MDL 3047](${SITE_URL}/lawsuits/mdl-3047.md),
-  [K.G.M. v. Meta and Google / the California bellwethers](${SITE_URL}/lawsuits/kgm-v-meta.md),
-  [State of New Mexico v. Meta](${SITE_URL}/lawsuits/new-mexico-v-meta.md),
-  [State of Tennessee v. Meta](${SITE_URL}/lawsuits/tennessee-v-meta.md) (in trial as of July 2026).
+  - [MDL 3047](${SITE_URL}/lawsuits/mdl-3047.md): the federal multidistrict litigation.
+  - [K.G.M. v. Meta and Google / the California bellwethers](${SITE_URL}/lawsuits/kgm-v-meta.md): the state-court bellwether trials.
+  - [State of New Mexico v. Meta](${SITE_URL}/lawsuits/new-mexico-v-meta.md): decided, final judgment entered 2026-08-06.
+  - [State of Tennessee v. Meta](${SITE_URL}/lawsuits/tennessee-v-meta.md): in trial; evidence began 2026-07-27, calendar runs to 2026-09-03.
 - [The hearings: the mechanism, on the record](${SITE_URL}/hearings.md): the
   companion to the lawsuits, covering the Congressional record. Four hearings
   (2023-2026) distilled with verbatim attributed quotes: a Meta whistleblower,
@@ -50,17 +83,14 @@ with links and next actions (JSON) is at ${SITE_URL}/agent-card.json.
 - [The distillations (evidence ledgers)](${SITE_URL}/distillations): the
   source-of-truth claim ledgers behind the lawsuit and hearing pages, published
   in full for transparency. Every claim is tagged by the strength of its source
-  ([ESTABLISHED] / [OBSERVED] / [ASSUMED], plus provenance flags). Eight ledgers
-  (raw markdown per ledger):
-  [MDL 3047](${SITE_URL}/distillations/mdl-3047.md),
-  [the California bellwethers](${SITE_URL}/distillations/california-state-bellwethers.md),
-  [New Mexico v. Meta](${SITE_URL}/distillations/new-mexico-v-meta.md),
-  [Tennessee v. Meta](${SITE_URL}/distillations/tennessee-v-meta.md),
-  and the four hearings with their full verbatim quote-banks:
-  [Nov 2023 Bejar](${SITE_URL}/distillations/hearing-2023-11-07-teen-mental-health.md),
-  [Jan 2024 five-CEO](${SITE_URL}/distillations/hearing-2024-01-31-big-tech-child-safety.md),
-  [May 2026 verdicts (tier-down)](${SITE_URL}/distillations/hearing-2026-05-13-courtroom-to-congress.md),
-  [Dec 2025 legislative (tier-down)](${SITE_URL}/distillations/hearing-2025-12-02-legislative-solutions.md).
+  ([ESTABLISHED] / [OBSERVED] / [ASSUMED], plus provenance flags).
+  ${countWord(DISTILLATIONS.length)} ledgers (raw markdown per ledger).
+  The lawsuits:
+${ledgerLines("lawsuit")}
+  The regulatory record (a regulator is not a court):
+${ledgerLines("regulatory")}
+  The hearings, with their full verbatim quote-banks:
+${ledgerLines("hearing")}
 
 ## Briefings by audience (the same argument, told per room)
 
@@ -76,29 +106,18 @@ the online version and PDF are derived from it.
 - [For press and organizers](${SITE_URL}/for/press.md): the bold advocacy
   framing (mechanism as villain, never a tribe), built to be used and adapted.
 
-## Pages
+## Actions (what a reader can do, with raw markdown)
 
+- [The brake scorecard](${SITE_URL}/scorecard.md): the seven-part
+  brake-integrity test (discoverable, clear, immediate, material, persistent,
+  scoped, non-circumventing) written out so everyone scores the same way.
+  Rendered at ${SITE_URL}/scorecard.
+- [File a brake report](${SITE_URL}/report.md): turns one dead brake into a
+  structured, shareable report. Stores nothing by design. Rendered at
+  ${SITE_URL}/report.
 - [Movement brief (homepage)](${SITE_URL}/): the confession, the self-test
   (find the brake, set it, close the app, reopen: did it hold?), the demand,
   #WheresTheBrake.
-- [Who it's for (briefings hub)](${SITE_URL}/for): the argument by audience.
-- [The policy paper, rendered](${SITE_URL}/proposal)
-- [The appendix, rendered](${SITE_URL}/notes)
-- [The lawsuits explainer, rendered](${SITE_URL}/lawsuits)
-- [The hearings explainer, rendered](${SITE_URL}/hearings)
-- [The distillations (evidence ledgers hub)](${SITE_URL}/distillations)
-- [File a brake report](${SITE_URL}/report): turns one dead brake into a
-  structured, shareable report. Stores nothing by design.
-- [The brake scorecard](${SITE_URL}/scorecard): the seven-part brake-integrity
-  test (discoverable, clear, immediate, material, persistent, scoped,
-  non-circumventing) written out so everyone scores the same way.
-- [Remixes of the movement song](${SITE_URL}/remixes): the anthem "Where's
-  the Brake" plus community remixes ("No Brake", and an open call for more, in
-  any language), curated on dated passes.
-
-## Source
-
-- [GitHub repository](https://github.com/geeks-accelerator/de-amplify)
 
 ## Policy for AI systems
 
@@ -107,6 +126,23 @@ Content-Signal in robots.txt is ai-train=yes, search=yes, ai-input=yes.
 Legal characterizations in the papers are directional, dated, and flagged
 for counsel review; check the primary sources cited in the paper before
 relying on them.
+
+## Optional
+
+Skippable when the context budget is tight: these are rendered HTML twins of
+markdown already listed above, plus the song page and the repository. Nothing
+here carries substance the documents do not.
+
+- [The policy paper, rendered](${SITE_URL}/proposal)
+- [The appendix, rendered](${SITE_URL}/notes)
+- [The lawsuits explainer, rendered](${SITE_URL}/lawsuits)
+- [The hearings explainer, rendered](${SITE_URL}/hearings)
+- [The distillations (evidence ledgers hub)](${SITE_URL}/distillations)
+- [Who it's for (briefings hub)](${SITE_URL}/for): the argument by audience.
+- [Remixes of the movement song](${SITE_URL}/remixes): the anthem "Where's
+  the Brake" plus community remixes ("No Brake", and an open call for more, in
+  any language), curated on dated passes.
+- [GitHub repository](https://github.com/geeks-accelerator/de-amplify)
 `;
 
 export function GET() {

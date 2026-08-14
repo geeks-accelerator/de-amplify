@@ -1,7 +1,7 @@
 ---
 title: "Plan: ledger candidates (proceedings, hearings, and regulations worth distilling)"
 subtitle: "Nine research passes over the primary record, July 2026. What exists, where the official document actually lives, what posture it is really in, and what is not worth chasing."
-status: "Research inventory and prioritization, not a commitment to build. PARTIALLY EXECUTED: section 2 (the live corrections) and section 3 (the Dec 2025 transcript, with its premise corrected on contact) shipped 2026-07-25; a proceeding that was NOT in this inventory, State of Tennessee v. Meta, was built as the eighth ledger on 2026-07-26. Section 4 is still a queue. Nothing in section 4 has been distilled, and nothing here may be quoted on the site until it clears the verification protocol in section 1. AI-assisted research; every candidate needs a human primary-source pass before it becomes a ledger."
+status: "Research inventory and prioritization, not a commitment to build. PARTIALLY EXECUTED: section 2 (the live corrections) and section 3 (the Dec 2025 transcript, with its premise corrected on contact) shipped 2026-07-25; a proceeding that was NOT in this inventory, State of Tennessee v. Meta, was built as the eighth ledger on 2026-07-26; candidate 4.2 (the EU DSA proceedings) was built as the ninth ledger on 2026-08-02, and candidate 4.7 (Bits of Freedom v Meta) as the tenth on 2026-08-14, scoped to the four European Commission preliminary findings only, which closed the last gap in the ledger-first rule; candidate 4.1 (the FTC control-integrity record) became the eleventh ledger on 2026-08-14, with two of the claims in its entry corrected on contact with the primary sources. Section 4 is otherwise still a queue: 4.3 through 4.6 and 4.8 through 4.10 remain undistilled, and nothing here may be quoted on the site until it clears the verification protocol in section 1. AI-assisted research; every candidate needs a human primary-source pass before it becomes a ledger."
 date: 2026-07-25
 site: "de-amplify.com"
 document: "Ledger candidate inventory. Companion to the cases-page plan (2026-07-15-cases-page-plan.md). Adds no legal claims to the site; the ledger-first pipeline still governs everything that ships."
@@ -96,7 +96,29 @@ Two bonuses in that printed record:
 
 ## 4. Ranked candidates
 
-### 4.1 The FTC control-integrity record (build this one)
+### 4.1 The FTC control-integrity record (build this one) [BUILT 2026-08-14]
+
+> **BUILT 2026-08-14** as the eleventh ledger, `docs/distillations/ftc-control-integrity.md`, from
+> five primary documents cached in `sources/`: the Eighth Circuit opinion vacating the Negative
+> Option Rule, the Amazon Prime complaint and stipulated order, the Epic Games complaint, and the
+> Chitika complaint and order. Registered with `npm run check:quotes` (Claims and Quotes sections,
+> 41 spans) and surfaced on `/lawsuits` as "The standard already exists in American law, for
+> everything except feeds".
+>
+> **Two things below did not survive the primary-source reading and are corrected in the ledger:**
+>
+> 1. **"The FTC has enforced all three of its prongs for years" overstates the posture**, and the
+>    ledger's own tier key now says so in capitals. Amazon ended in a **stipulated** order, which
+>    is an agreement and adjudicates nothing; Epic is an FTC **administrative** matter; Chitika is
+>    a **consent** order entered without adjudication or admission. The only adjudicated decision
+>    in the whole set is the Eighth Circuit's, and what it decided was **procedural**: it vacated
+>    the rule for a defect in the rulemaking, not on the merits of the standard.
+> 2. **The Chitika scope term is an inversion, not the win this entry reads it as.** See claim 22a.
+>    It requires Chitika to **disclose** that the choice is browser-specific, not to make it carry
+>    across browsers. The mapping onto this site's seven criteria is therefore two clean matches
+>    (Persistent, Discoverable), one near-match (Clear), and one inversion (Scoped), not the
+>    five-of-seven a first reading suggested. That is still the most useful document in the record;
+>    it is just useful as the compromise to argue against as much as the template to copy.
 
 **This is the highest-leverage candidate in the document, and it is not the newest material.**
 
@@ -134,6 +156,17 @@ The site currently argues that no enforceable standard exists for whether an off
 - **Caveat:** see 7.1 for the OCR problem on the Amazon order PDF.
 
 ### 4.2 The EU DSA proceedings (closes the known gap)
+
+> **BUILT 2026-08-02.** This became the ninth ledger, `docs/distillations/eu-dsa-proceedings.md`, published at `/distillations/eu-dsa-proceedings` under a new `regulatory` kind (it is not a lawsuit and the site says so). It closed the last place where the ledger-first rule did not hold.
+>
+> **Scoped down from what this section proposes.** The ledger covers the **four European Commission preliminary findings only**: IP/26/312 (2026-02-06, TikTok addictive design), IP/26/920 (2026-04-29, Meta under-13s), IP/26/1579 (2026-07-10, Meta addictive design), IP/26/1679 (2026-07-24, TikTok minors' account settings). All four were re-fetched, cached in `sources/`, and every quoted span verified as an exact substring under punctuation folding. **The Coimisiún na Meán investigations and the Article 28(4) minors Guidelines proposed below are NOT in it**, and are named as out of scope in its Coverage note; they remain the obvious extension.
+>
+> **Three things this section got wrong or left out, corrected on contact:**
+> - The February 6 finding is **IP/26/312**. This document gives it no reference number, and the site had none either. It was recovered from the Commission's search API, because presscorner reference numbers are **not chronological** (IP/26/304 is Feb 3, IP/26/310 is Feb 9) and enumerating around a date does not find a release.
+> - **A plain fetch of a presscorner detail URL returns HTTP 200 with no article text.** The page is a JavaScript shell and the headline survives in meta tags, so a naive extraction yields a document with the right title and an empty body. Use `/presscorner/api/documents?reference=...`.
+> - **The posture warning below about DSA fines was not verified and is not on the site.** See the note in section 9.
+>
+> Everything below is the research pass as written on 2026-07-25 and is preserved unedited, including the quotations, which per section 1 were leads and were independently re-verified before any of them shipped.
 
 The site's one acknowledged hole. Eight or more primary Commission releases, all fetched by the research passes.
 
@@ -217,7 +250,17 @@ A reset control that silently expires. Morell adds the definitional line: parent
 - **Tiering discipline required:** the TikTok reset-button claim is a witness characterizing documents from a state case. That is OBSERVED, not ESTABLISHED, unless traced to the Massachusetts complaint itself.
 - **Hearsay score:** 3. Barely covered, which makes it low-risk: there is no viral narrative to correct against.
 
-### 4.7 Bits of Freedom v Meta (the thesis, ordered by a court)
+### 4.7 Bits of Freedom v Meta (the thesis, ordered by a court) [BUILT 2026-08-14]
+
+**Built as the tenth ledger, `docs/distillations/bits-of-freedom-v-meta.md`, from both judgments read in full via the Dutch judiciary open-data API and cached in `sources/`. Three statements in the entry below did NOT survive that reading and are corrected in the ledger Discrepancies section:**
+
+1. **The headline quote is misattributed here.** "It is impossible in the apps or on the websites to set a persistent choice" is presented below as "The court finding". It is the CLAIMANT contention, recited at paragraph 4.16 under "volgens haar" (in its view). Same failure class as the 2026-07-24 Bejar/Blumenthal error.
+2. **Order 5.2 is an accessibility order, not a persistence order.** The surface list belongs to 5.2; the persistence order 5.1 carries no surface limit, so it is broader than described below.
+3. **The pending merits proceeding is unsourced.** Neither judgment mentions one. Demoted to ASSUMED.
+
+Everything else below verified: both ECLIs, both dates, both courts, the 10,000,000 EUR ceiling, the withdrawal of Meta substantive grounds, and the interim posture.
+
+**A new corpus-wide rule came out of it:** these are the first non-English sources, so quoted spans are the Dutch originals and every English rendering is labelled a translation. See `sources/README.md`.
 
 - Rechtbank Amsterdam, **October 2, 2025**, ECLI:NL:RBAMS:2025:7253. Affirmed Gerechtshof Amsterdam, **March 10, 2026**, ECLI:NL:GHAMS:2026:594, penalty cap raised to **10,000,000 EUR**.
 - The order requires the user's chosen non-profiled feed to **persist**, defined as retained when the user navigates to other sections **and when the user has closed the app and reopened it**. Order 5.2 separately mandates coverage of named surfaces (Instagram Android home, reels across all apps and web, Facebook home and reels).
@@ -344,7 +387,8 @@ The only rigorous work on feed controls is academic. A **NYU and Northeastern** 
 ## 9. Open questions
 
 - **The May 13, 2026 GPO transcript.** Re-check periodically; publishing that retires the second tier-down.
-- **Character.AI July 31, 2026 status-report deadline.** Four days from this document. Posture will change.
+- ~~**Character.AI July 31, 2026 status-report deadline.** Four days from this document. Posture will change.~~ **THAT DATE HAS PASSED (checked 2026-08-02) and nobody looked.** The four stayed cases either reported or were dismissed on or about 2026-07-31; which of those happened is **not established**, because no pass has gone back to the docket. If candidate 4.9 is ever built, its posture section starts from scratch rather than from this document.
+- **The DSA-fines premise in 4.2 is still unverified, and the EU ledger deliberately refuses to state it.** That section asserts no DSA fine to date rests on a recommender-transparency or user-control count, with X (120m EUR), Temu (200m EUR) and AliExpress (550m EUR) resting on other grounds. It is load-bearing, because it would mean the control counts have never been monetised. Verifying it means fetching those three decisions, not their coverage. Until then it lives in the ledger's Tensions as an open question.
 - **Whether India's IT (Second Amendment) Rules, 2026 were notified** after the May 7, 2026 comment deadline. Drafts confirmed unnotified; status after May 2026 unknown.
 - **Brazil's STF item-5 deadline** falls mid-to-late August 2026 and has not expired. Do not state platforms are in breach.
 - ~~**Tennessee v. Meta is in trial now**~~ **BUILT 2026-07-26.** It became the eighth ledger (`docs/distillations/tennessee-v-meta.md`) and the fifth proceeding, with a curated case file at `/lawsuits/tennessee-v-meta`. Note that it was **never in the candidate list in section 4**: it surfaced from the July-25 litigation status re-check, not from the nine research passes, which is a reminder that this inventory is a snapshot and not a closed set. Its own open threads (the operative amended complaint is sealed, five orders are paywalled, the trial runs to September 3) live in that ledger's Tensions section, not here.

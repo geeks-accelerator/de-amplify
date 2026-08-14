@@ -1,7 +1,9 @@
-# Hearing-distillation source cache
+# Distillation source cache
 
-Ground-truth transcripts for the `hearing-*` distillations in this folder, cached so quote
-verification and line-anchored locators survive link rot and are re-runnable by anyone.
+Ground-truth sources for the distillations in this folder, cached so quote verification and
+line-anchored locators survive link rot and are re-runnable by anyone. It began as hearing
+transcripts alone, which is why some entries below still speak in those terms; it now also
+holds court filings, agency documents, an appellate opinion, and two Dutch judgments.
 
 ## Files
 
@@ -63,6 +65,27 @@ verification and line-anchored locators survive link rot and are re-runnable by 
 
 ## Verifying
 
+**This is now a script: `npm run check:quotes`** (`scripts/check-quotes.mjs`), added 2026-08-13.
+It applies all five normalizations below at once, self-tests its own matcher against known answers
+before trusting it, treats a declared-but-missing cache or allowlist as a loud failure, and prints
+on every run which ledgers it does **not** cover **and which it covers only in part**. Coverage
+today is **432 spans across eight of eleven ledgers**: the four hearings and the EU proceedings in
+full, plus three scoped with `sections` to the parts a cache actually reaches (`new-mexico-v-meta`
+to its judgment-anchored section, `bits-of-freedom-v-meta` and `ftc-control-integrity` to their
+Claims and Quotes sections). The remaining three (`mdl-3047`, `california-state-bellwethers`,
+`tennessee-v-meta`) need an allowlist authored the way the Nov 2023 one was before they can be
+registered. Do not re-derive this check by hand.
+
+**Scoping is a blind spot, and on 2026-08-14 that blind spot was holding four real defects.** The
+FTC and Bits of Freedom ledgers were first registered scoped to `Quotes` only, on the reasoning
+that the quote-banks are where the record quotes live. They are not: the **Claims** sections quote
+the same sources, and being unchecked, they had absorbed sentence punctuation **inside** quotation
+marks on four spans (the Eighth Circuit opinion's `procedural error.` written as `procedural
+error,`, the Chitika order's `their choice(s), and shall remain` written as `their choice(s).`, and
+two more). Widening both to `["Claims (the ledger)", "Quotes"]` took coverage from 404 spans to 432
+and surfaced all four at once. **When scoping a ledger, scope to what the cache covers, not to
+where you expect the quotes to be**, and re-read the exclusion whenever the ledger grows.
+
 Every quoted span in each `hearing-*` distillation (ledger, reader summary, coverage note,
 and quote-bank) was verified as a verbatim, whitespace-normalized substring of that
 document's cached source in this folder, or of the drafter-prose allowlist where one exists.
@@ -80,6 +103,21 @@ one source cache, and its "source lines N-M" locators refer to line numbers in t
 - `hearing-2026-05-13-courtroom-to-congress.md` -> `senate-2026-05-13-testimony-combined.txt`
 - `hearing-2025-12-02-legislative-solutions.md` -> `house-2025-12-02-testimony-combined.txt`
 
+The four non-hearing ledgers under the check map to **several** caches each, and three of them are
+scoped by section, so the one-to-one framing above does not carry. The registry in
+`scripts/check-quotes.mjs` is the source of truth for those; the script prints the mapping and the
+scoping on every run, precisely so this list cannot become the authority and then go stale:
+
+- `eu-dsa-proceedings.md` -> the four `ec-ip-26-*.txt` releases, checked whole
+  (plus `eu-dsa-quote-allowlist.txt`)
+- `new-mexico-v-meta.md` -> the final judgment plus the two FTC COPPA files, scoped to
+  `(g) The final judgment`
+- `bits-of-freedom-v-meta.md` -> the two Dutch judgments, scoped to Claims and Quotes
+  (plus `bits-of-freedom-quote-allowlist.txt`)
+- `ftc-control-integrity.md` -> the Eighth Circuit opinion, the two Amazon Prime filings, the Epic
+  complaint and the Chitika file, scoped to Claims and Quotes
+  (plus `ftc-control-integrity-quote-allowlist.txt`)
+
 Re-run 2026-07-24 after new quoted spans were added to the Nov 2023 ledger and to
 `content/hearings.md`; all resolve against `CHRG-118shrg60432.txt`.
 
@@ -95,6 +133,132 @@ Re-run 2026-07-24 after new quoted spans were added to the Nov 2023 ledger and t
   text that looks plausible. **This cache is the `-raw` extraction, which has zero doubling** but
   interleaves footnote markers into the body. Every quoted span in the Tennessee ledger was
   verified individually against this file.
+- `new-mexico-2026-08-06-final-judgment.txt`: the **final judgment** in *State of New Mexico ex rel.
+  Torrez v. Meta Platforms, Inc.*, No. D-101-CV-2023-02838 (1st Jud. Dist. Ct.), captioned "Findings
+  of Fact, Conclusions of Law, and Judgment, Order, and Decree of the Court", 68 pages, file-stamped
+  **8/6/2026 4:41 PM**, signed Bryan Biedscheid, Chief District Court Judge, Division VI. Downloaded
+  2026-08-13 from the New Mexico DOJ's copy and extracted with `pdftotext -layout`.
+  **This one extracts cleanly**, unlike the two Tennessee filings below: it is a native Word PDF, not
+  a scan. Checked before use, because a clean extraction is a claim and not an assumption: zero
+  doubled word pairs in either `-layout` or `-raw` (probe run with a positive control, since the
+  first attempt used a regex engine without backreference support and silently reported zero), and
+  zero typographic ligatures. **Note the event/announcement split**: the judgment is dated August 6,
+  the Attorney General's fuller release August 7. The event date is the filing.
+- `ftc-2026-02-25-coppa-age-verification-press-release.txt` and
+  `ftc-2026-02-25-coppa-age-verification-policy-statement.txt`: the FTC's COPPA age-verification
+  enforcement policy that the New Mexico court considered and declined to rely on (judgment
+  ¶¶ 134 to 135), cached as **two separate documents**: the press release, and the statement itself.
+  The release was cached first, because a quote from it failed the check against the judgment cache.
+  That was the checker working correctly: a court discussing a policy is not licence to quote that
+  policy from memory. The statement was added 2026-08-13.
+
+  **The date question is closed, and the answer is that the statement has no date.** It bears none
+  on its face (no issue line, no direction-of-the-Commission line, no vote, no signature block), and
+  a search of its full three-page text for any month-day-year string returns nothing at all. That is
+  the simplest reading of why a judge holding the document wrote only that the FTC issued a policy
+  in early 2026. The **release** is confidently dated February 25, 2026 by three independent
+  signals (the statement PDF's own CreationDate, the date under the release headline, and that
+  page's `article:published_time`); a stray `<time>` element reading February 13 is unsupported and
+  unexplained. The site therefore names the policy by year only. See ledger claim 43a.
+
+  **Retrieval, corrected 2026-08-14.** `ftc.gov` gates on **User-Agent**: a default `curl` UA gets
+  403, a browser UA gets 200, verified five times in a row including with the exact header
+  combination that had failed earlier. An earlier version of this note said the block was
+  TLS-fingerprint based and that a browser User-Agent would not defeat it. **That was wrong**,
+  generalised from a single 403 that was probably transient rate-limiting.
+
+  **The blocked-looking domains in this folder do not behave alike, so do not carry one rule across
+  them.** `ftc.gov` gates on User-Agent. `nmdoj.gov` returns 403 to `curl` whatever the User-Agent
+  and needs a real browser. `courtlistener.com` does not block `curl` at all; the 403s seen there
+  came from the sandboxed fetcher, not from the domain. `ecf.ca8.uscourts.gov` serves opinion PDFs
+  to plain `curl` with no UA games at all. **Test the specific host before concluding anything about
+  it**, and prefer reporting the status code you actually saw over naming a mechanism.
+
+  Separately, and still true: Chrome's PDF viewer ignores injected scroll and keyboard input, so a
+  PDF opened there has to be downloaded to be read past the first page.
+- `ca8-2025-07-08-custom-communications-v-ftc.txt`: *Custom Communications, Inc. v. FTC*, Nos.
+  24-3137 et al. (8th Cir., July 8, 2025), the decision vacating the FTC's 2024 Negative Option
+  Rule (click-to-cancel). Retrieved 2026-08-14 from the court's own server,
+  `ecf.ca8.uscourts.gov`, which serves opinion PDFs to plain `curl` with no User-Agent condition.
+  Clean extraction. This is the only adjudicated decision in the FTC ledger, and what it decided
+  was procedural.
+- `ftc-2023-06-21-amazon-prime-complaint.txt`, `ftc-2025-09-25-amazon-prime-stipulated-order.txt`
+  and `ftc-2022-epic-games-complaint.txt`: the three FTC matters behind
+  `ftc-control-integrity.md`. Retrieved 2026-08-14 from ftc.gov with a browser User-Agent. **Read
+  the headers before quoting any of them**, for three reasons that are easy to get wrong:
+
+  1. **A complaint is an allegation.** "The FTC alleged" is supportable; "the company did" is not.
+     The Amazon matter ended in a **stipulated** order, which is an agreement and adjudicates
+     nothing. Epic is an FTC **administrative** matter, not a court case.
+  2. **The Amazon paragraph numbers differ between complaints.** The cached original (filed
+     2023-06-21) and the amended complaint of 2023-09-20 are offset by 14: the End Membership
+     allegation is 119 in the original and 133 in the amended. Cite which one.
+  3. **Line numbers are inside the text.** US court filings carry a line number in the left margin
+     of every line and `pdftotext` keeps it, so collapsing whitespace injects it mid-sentence
+     ("devices other than 11 computers and smartphones"). A span crossing a line boundary then
+     fails against a perfectly faithful cache. `check-quotes` strips these as normalization 5,
+     anchored to line starts. **This produced a false "absent from both complaints" on the single
+     best quote in the Amazon record before it was caught**, which is the same shape as every other
+     failure recorded in this folder: the query was broken, not the corpus.
+- `ftc-2011-chitika-complaint-and-order.txt`: *In the Matter of Chitika, Inc.*, FTC File No.
+  102 3087, the complaint and the Decision and Order together in one file. Retrieved 2026-08-14
+  from ftc.gov with a browser User-Agent. **This is the most useful document in the FTC ledger and
+  it is fifteen years old.** It is the only matter in the corpus where the *remedy*, not just the
+  allegation, reads like the specification this project says is missing: Part II.C writes a
+  **minimum five-year duration**, a **one-click friction cap**, and a **status display** as
+  enforceable order terms, and Part II.D requires a hyperlink to the mechanism inside every ad.
+  Two cautions before quoting it:
+
+  1. **It is a consent order.** Chitika settled; nothing was adjudicated and nothing was admitted.
+     It binds Chitika and nobody else. "The FTC alleged" for the complaint, "the parties agreed"
+     for the order, and never "a court held".
+  2. **Part II.C(4) is an inversion, not a win, and the ledger says so at claim 22a.** The scope
+     term requires Chitika to **disclose** that the choice is browser-specific, not to make it
+     carry across browsers. Read as support for a scope criterion it says the opposite of what it
+     looks like: a regulator holding the drafting pen chose transparency about a limit over
+     coverage of it.
+- `paxton-2025-06-27-free-speech-coalition-v-paxton.txt`: *Free Speech Coalition, Inc. v. Paxton*,
+  No. 23-1122 (U.S. June 27, 2025), the 63-page slip opinion from supremecourt.gov, cached
+  2026-08-13. **Cached because the section 7 plan made a claim about this case that reading it
+  disproved** (it does not say what that plan said about general-audience services; see the
+  corrected entry there). No ledger quotes it yet. It is here so the next revision of the paper's
+  section 7.2 can cite it verifiably rather than from a summary.
+- `bits-of-freedom-2025-10-02-rechtbank-amsterdam.txt` and
+  `bits-of-freedom-2026-03-10-gerechtshof-amsterdam.txt`: the two Dutch judgments in *Stichting
+  Bits of Freedom v. Meta*, ECLI:NL:RBAMS:2025:7253 and ECLI:NL:GHAMS:2026:594. Retrieved
+  2026-08-14 from the Dutch judiciary's open-data API,
+  `https://data.rechtspraak.nl/uitspraken/content?id=<ECLI>`, which returns the full body as XML.
+  **These fetched cleanly over plain HTTPS with no blocking.** Do not turn that into a ranking of
+  which domains block fetches; the earlier version of this line did and was wrong on two of three.
+  See the access note under the FTC entry above for what each host actually does.
+
+  **THESE ARE THE FIRST NON-ENGLISH SOURCES IN THE CORPUS, AND THEY CHANGE A RULE.** There is no
+  official English text. **An English rendering of a Dutch judgment is a translation, not a
+  quotation**, and must never appear on the site inside quotation marks attributed to the court.
+  The convention adopted with this ledger, and the one to follow for any future non-English source:
+  **the quoted span is the original-language text**, so `npm run check:quotes` can verify it against
+  the cache, and the English sits beside it explicitly labelled as a translation. On reader-facing
+  pages, paraphrase in the site's own voice and cite the paragraph number rather than quoting Dutch
+  at a reader who cannot read it.
+
+  Each file's header also records the attribution trap that the candidate plan fell into: the most
+  quotable line in the first-instance judgment is the claimant's contention recited at paragraph
+  4.16, not the court's finding. Read those headers before quoting either file.
+- `eu-dsa-quote-allowlist.txt`: the drafter-prose quoted spans in `eu-dsa-proceedings.md` that are
+  deliberately NOT Commission quotes (rhetorical contrasts, claims the ledger warns against making,
+  a term being defined). Same role as the Nov 2023 allowlist. Authored 2026-08-13 when that ledger
+  was registered with `npm run check:quotes`; the file itself records the one span that looked like
+  it belonged there and did not.
+- `ftc-control-integrity-quote-allowlist.txt` and `bits-of-freedom-quote-allowlist.txt`: the same
+  role for those two ledgers, authored 2026-08-14 when their Claims sections were brought under the
+  check. Both are deliberately tiny, and each records the defects that were **corrected rather than
+  allowlisted** when the scope widened, because an allowlist is where a real defect goes to hide.
+  The FTC one holds four spans that are quotations of **this site's own `/scorecard`**, verified
+  against `src/app/scorecard/page.tsx` by hand and correctly absent from every cache here; no script
+  relates them to their real source, so they need re-checking by hand if the scorecard wording
+  changes. The Bits of Freedom one holds a single span, and the reason it is only one is the
+  original-language convention: because the ledger quotes the Dutch and labels the English as a
+  translation, its spans are checkable at all.
 - `tennessee-2024-03-13-mtd-order.txt`: Chancellor Perkins's 34-page order denying Meta's motion
   to dismiss, 2024-03-13. This document is public only because the California Attorney General
   filed it as an exhibit on the federal MDL 3047 docket. **It is a scan and the OCR is poor**:
@@ -102,11 +266,12 @@ Re-run 2026-07-24 after new quoted spans were added to the Nov 2023 ledger and t
   introductory paragraph renders `Section 230` as `Section 320` while the Conclusion renders it
   correctly. Quote from the Conclusion and verify anything else by eye.
 
-## Four normalizations the check is sensitive to (2026-07-25)
+## Five normalizations the check is sensitive to (2026-07-25, extended 2026-08-14)
 
 A full re-run over all four hearing ledgers on 2026-07-25 verified **245 of 246** quoted spans.
-Getting there required four normalizations, and each one flips a *different* set of quotes, so a
-checker that applies some but not others produces false failures that look like fidelity problems:
+Getting there required four normalizations; a fifth arrived on 2026-08-14 with the first US court
+filings. Each one flips a *different* set of quotes, so a checker that applies some but not others
+produces false failures that look like fidelity problems:
 
 1. **Curly punctuation.** The testimony PDFs use curly apostrophes and quotes; the ledgers use
    straight ones. Without folding these together, roughly twenty spans in the May 2026 ledger
@@ -123,6 +288,14 @@ checker that applies some but not others produces false failures that look like 
    never match. Fold `ﬀ ﬁ ﬂ ﬃ ﬄ` to their letter pairs before comparing. This one is nastier than
    the other three because the two strings are visually identical at normal reading size, so the
    failure looks like a fabricated quote rather than an encoding mismatch.
+5. **Court-filing line numbers, added 2026-08-14 with the FTC ledger.** US court filings carry a
+   line number in the left margin of every line and `pdftotext` keeps it, so collapsing whitespace
+   injects it mid-sentence: `devices other than 11 computers and smartphones`. Any span crossing a
+   line boundary then fails against a perfectly faithful cache. Stripped anchored to line starts,
+   so a number that genuinely sits mid-sentence survives. **This produced a false "absent from both
+   complaints" on the single best quote in the Amazon record**, and the false negative was believed
+   for a while because it agreed with what was expected. Same shape as everything else recorded in
+   this folder: the query was broken, not the record.
 
 **The single span that does not verify under any combination** is in the Dec 2025 ledger:
 `Up to 95% of youth ages 13-17`, where the written testimony reads `13–17` with an EN DASH and

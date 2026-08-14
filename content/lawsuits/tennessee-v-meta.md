@@ -1,11 +1,11 @@
 
 # State of Tennessee v. Meta: the broken tool that stayed
 
-> **About this page.** Where the record stood as of July 25, 2026; this is an **active trial** and it will move faster than this page does. Claims are labeled: **court-held** (decided as a matter of law), **jury-found** (verdict returned, appeals possible), **alleged** (the State's contention, not a finding), **requested** (a party's proposed remedy), **scheduled** (a current court date, subject to change). This page is the reader's rendering of the project's evidence-tiered claim ledger for this case; corrections land in the ledger first, then here.
+> **About this page.** Where the record stood as of August 2, 2026, one week into evidence; this is an **active trial** and it will move faster than this page does. Claims are labeled: **court-held** (decided as a matter of law), **jury-found** (verdict returned, appeals possible), **alleged** (the State's contention, not a finding), **requested** (a party's proposed remedy), **scheduled** (a current court date, subject to change). This page is the reader's rendering of the project's evidence-tiered claim ledger for this case; corrections land in the ledger first, then here.
 
 ## The case in one paragraph
 
-Tennessee's attorney general sued Meta and Instagram in October 2023 under the Tennessee Consumer Protection Act, pleading both unfair design and deception. A jury was sworn on July 24, 2026 and opening statements are set for July 27, in a trial the court's own calendar runs to September 3. The distinctive allegation for anyone studying platform safety is a dedicated count about the "Time Spent" tools: the State says Meta learned by March 2020 that the tool showed users materially wrong numbers, that its own team recommended removing it, and that Meta kept it because it was the company's "biggest proof point" on tech addiction. The jury decides liability; the Chancellor decides penalties and any design-change order. (As of July 25, 2026.)
+Tennessee's attorney general sued Meta and Instagram in October 2023 under the Tennessee Consumer Protection Act, pleading both unfair design and deception. A jury was sworn on July 24, 2026, opening statements followed on July 27, and the court's calendar runs the trial to September 3. The distinctive allegation for anyone studying platform safety is a dedicated count about the "Time Spent" tools: the State says Meta learned by March 2020 that the tool showed users materially wrong numbers, that its own team recommended removing it, and that Meta kept it because it was the company's "biggest proof point" on tech addiction. The State's first witness was Arturo Bejar, the same former Meta engineer who testified to the Senate in 2023. The jury decides liability; the Chancellor decides penalties and any design-change order. (As of August 2, 2026.)
 
 ## Why this case is different
 
@@ -39,16 +39,34 @@ The State pleads this into its deception count, not merely as background.
 
 ## The trial
 
-**Scheduled:** a jury of fifteen was sworn at 12:06 p.m. on **Friday, July 24, 2026**, after a week of selection. **Opening statements are set for Monday, July 27, 2026.** Several pre-trial previews said openings would happen on the Friday; they did not. The court's calendar runs trial days through **September 3, 2026**.
+A jury of fifteen was sworn at 12:06 p.m. on **Friday, July 24, 2026**, after a week of selection, and **opening statements were delivered on Monday, July 27**. Several pre-trial previews said openings would happen on the Friday; they did not. The court's calendar runs trial days through **September 3, 2026**, so this page catches the trial one week into roughly six.
 
 The trial is **bifurcated**: the jury decides only whether Meta broke the law. If it did, Chancellor Russell Perkins separately decides civil penalties and whether to order changes to the product. (The bifurcation is reported rather than confirmed from an order; the ruling that would establish it is not public.)
+
+### Week one, and how to read it
+
+**A sourcing warning first, because it governs this whole section.** There is no public transcript of this trial, and the gavel-to-gavel video is behind a paid subscription. So unlike everything else on this page, nothing below can be checked against a document. It is what reporters in the room reported, recorded in the ledger at the weaker tier for that reason, and no sentence here is offered as a verified quotation of anyone.
+
+**Reported:** Attorney General Jonathan Skrmetti delivered opening remarks himself, with Tom Cartmell of Wagstaff & Cartmell giving the State's substantive opening; for Meta, Bob Cooper, a former Tennessee Attorney General now in private practice, introduced the defense and Kevin Huff of Kellogg Hansen argued it.
+
+The State framed the case as design plus concealment: that Meta built Instagram in a way that harmed children and then hid the harm. Cartmell is reported to have played the jury the sound of a phone notification, arguing that rewards arriving unpredictably are what drive compulsive use in a developing brain, and to have shown internal company material including a 2017 document in which Meta product managers wrote that features like notifications and infinite scroll were at odds with well-being and that the public needed warning.
+
+Meta's answer, as reported, was that documents like those are evidence of a company hunting for problems so it can fix them rather than evidence of concealment, that it has built tools to limit heavy use and to bring parents and teachers in, and that time spent on Instagram reflects a service people value rather than proof of harm.
+
+**Reported, and the part that matters most here:** the State's first witness was **Arturo Bejar**, who testified for about four days and was cross-examined at length about his motives in becoming a whistleblower. His direct testimony is reported to have covered competitive pressure from TikTok and Snapchat pushing Meta toward Reels, the company's avoidance of research into features like infinite scroll, and gaps in what Meta understood about child safety on Instagram.
+
+That name should be familiar. Bejar is the engineer whose [November 2023 Senate testimony](/distillations/hearing-2023-11-07-teen-mental-health) is one of this site's four hearing records, and he was deposed under a joint caption naming this case. He has now given an account of the same conduct to a Senate subcommittee and to a Nashville jury, two and a half years apart. Whether those two accounts match is the most interesting question this trial raises for this project, and it is one nobody can currently answer: the Senate half is a public transcript, and the trial half is not retrievable at all.
+
+One narrower thing did get resolved. Meta had moved before trial to exclude Bejar, and no ruling on that motion ever appeared on the register. He took the stand, so it did not keep him off it. In what capacity, expert or fact witness, is still not public, and this page does not assume.
 
 ## The money, and the thing worth more than money
 
 - **Requested:** civil penalties of up to **$1,000 per violation, per defendant**, with each instance pleaded as a separate violation. No source states the State's aggregate demand, and the per-violation figure alone badly understates the arithmetic.
 - **Requested, and this is the part that matters here:** a permanent injunction "prohibiting Defendants from using platform features that cause compulsive use among Young Users", and an order that Meta "meaningfully disclose, on a regular basis, the risks posed by Instagram to Young Users".
 
-Both of those are design remedies rather than prices, and both would be decided by the Chancellor. Alongside New Mexico's pending abatement decision, this is one of only two live American proceedings positioned to order a company to change the product rather than to pay for having sold it.
+Both of those are design remedies rather than prices, and both would be decided by the Chancellor. New Mexico's was the only comparable one, and it was decided on August 6, 2026, which leaves this the last live American proceeding positioned to order a company to change the product rather than to pay for having sold it.
+
+New Mexico is also the closest thing to a preview, and it is a sobering one. That court ordered three changes to how minors' accounts work, and granted no relief at all against the recommendation algorithm, on the reasoning that push notifications and like counts sit furthest from platform content while the feed does not. A Tennessee order of the same shape would reach the notifications and stop short of the feed.
 
 ## The connection you will not find in the coverage
 
@@ -66,14 +84,16 @@ Worth stating plainly, because it bounds everything above.
 
 The **operative complaint is a 2024 amended version that has never been made public**, so every quotation here comes from the original 2023 complaint, one generation behind. **Five substantive orders exist and none of their text is public**, including the summary-judgment ruling and the jury-demand ruling. Davidson County Chancery puts its filings behind a paid subscription, which is a real limit on how well any public account of this case can be sourced.
 
-And a complaint is an advocacy document. The allegations above are what the State says it will prove. As of this page's date, a jury had not heard a word of evidence.
+**And now the trial itself is the least verifiable part of the case**, which is worth sitting with. No public transcript exists, and the only gavel-to-gavel record is a paid video service. So the richest source in this entire proceeding, weeks of sworn testimony about the very tools this site exists to ask about, is the part this page can verify least. A paywalled order is at least a fixed document someone could buy; live testimony leaves no free artifact at all.
+
+And a complaint is an advocacy document. The allegations above are what the State says it will prove. A jury is now hearing that case, but it has heard only the State's half of it, and it has decided nothing.
 
 **The full evidence ledger** behind this page, every claim tiered and traced, is at [the Tennessee v. Meta distillation](/distillations/tennessee-v-meta).
 
 ## Sources
 
-Primary: the [unredacted complaint](https://www.tn.gov/content/dam/tn/attorneygeneral/documents/pr/2024/pr24-03-unredactedcomplaint.pdf) published by the Tennessee AG (2024-01-10) and its [announcement](https://www.tn.gov/attorneygeneral/news/2024/1/10/pr23-03.html); the AG's [filing announcement](https://www.tn.gov/attorneygeneral/news/2023/10/24/pr23-48.html) (2023-10-24); the [motion-to-dismiss order](https://storage.courtlistener.com/recap/gov.uscourts.cand.401490/gov.uscourts.cand.401490.683.1.pdf) in full (via the federal MDL docket); the Davidson County Chancery register (case 23-1364-IV); the [Tennessee appellate case history](https://pch.tncourts.gov) for all five interlocutory denials; and the federal deposition-protocol orders. Secondary, for trial status only: Reuters, JURIST, WSMV, The Tennessean, Courtroom View Network.
+Primary: the [unredacted complaint](https://www.tn.gov/content/dam/tn/attorneygeneral/documents/pr/2024/pr24-03-unredactedcomplaint.pdf) published by the Tennessee AG (2024-01-10) and its [announcement](https://www.tn.gov/attorneygeneral/news/2024/1/10/pr23-03.html); the AG's [filing announcement](https://www.tn.gov/attorneygeneral/news/2023/10/24/pr23-48.html) (2023-10-24); the [motion-to-dismiss order](https://storage.courtlistener.com/recap/gov.uscourts.cand.401490/gov.uscourts.cand.401490.683.1.pdf) in full (via the federal MDL docket); the Davidson County Chancery register (case 23-1364-IV); the [Tennessee appellate case history](https://pch.tncourts.gov) for all five interlocutory denials; and the federal deposition-protocol orders. Secondary, for trial status and the week-one section only: Reuters, JURIST, WSMV, The Tennessean, MLex, and Courtroom View Network (whose gavel-to-gavel video of this trial is a paid product, which is why no testimony is quoted here).
 
 ---
 
-*Provenance: this page is derived from the project's evidence-tiered claim ledger for this case, built 2026-07-25 from the State's published pleading, one obtained court order, the court's own register, and five appellate orders. Corrections flow ledger-first. This is an active trial and this page is not live coverage; the as-of line is the honesty backstop. Legal characterizations are directional and for counsel to confirm.*
+*Provenance: this page is derived from the project's evidence-tiered claim ledger for this case, built 2026-07-25 from the State's published pleading, one obtained court order, the court's own register, and five appellate orders, and re-seeded 2026-08-02 after the first week of evidence. Corrections flow ledger-first. Everything in the week-one section is secondary reporting and is tiered that way in the ledger; the rest of the page rests on documents. This is an active trial and this page is not live coverage; the as-of line is the honesty backstop. Legal characterizations are directional and for counsel to confirm.*

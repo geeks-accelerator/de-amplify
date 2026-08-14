@@ -7,10 +7,11 @@ import Footer from "@/components/Footer";
 import ProposalContent from "../proposal/ProposalContent";
 import JsonLd, { breadcrumbs } from "@/components/JsonLd";
 import { contentDate } from "@/lib/contentDate";
+import Toc from "@/components/Toc";
 
 const TITLE = "Social Media Addiction Lawsuits, Explained (2026)";
 const DESCRIPTION =
-  "Inside MDL 3047 and the state lawsuits against Meta, TikTok, YouTube, and Snap: the $6M and $375M verdicts, the August 2026 trial, and what should change.";
+  "Inside MDL 3047 and the state lawsuits against Meta, TikTok, YouTube, and Snap: New Mexico's $942M judgment, the Oakland trial now underway, and what should change.";
 const PATH = "/lawsuits";
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 // FAQ structured data, drawn verbatim in substance from the page's own
-// "five proceedings", "so is it actually addiction?", and "four numbers"
+// "six proceedings", "so is it actually addiction?", and "four numbers"
 // sections. Aids AI-answer extraction and non-Google engines; note Google
 // restricts FAQ rich results to authoritative gov/health domains.
 const FAQ_JSON_LD = {
@@ -41,7 +42,7 @@ const FAQ_JSON_LD = {
       name: "How many social media addiction lawsuits are there against Meta, and are they one case?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "They are five distinct proceedings, not one: the federal MDL 3047 in Oakland (personal-injury, school-district, and state-attorney-general claims), the California state-court coordination JCCP 5255 in Los Angeles (the K.G.M. bellwether), the standalone State of New Mexico v. Meta enforcement case in Santa Fe, the State of Tennessee v. Meta consumer-protection trial in Nashville, and the European Commission's Digital Services Act investigation in Brussels. They share defendants and evidence, but a verdict in one does not decide the others.",
+        text: "They are six distinct proceedings across three legal systems, not one: the federal MDL 3047 in Oakland (personal-injury, school-district, and state-attorney-general claims), the California state-court coordination JCCP 5255 in Los Angeles (the K.G.M. bellwether), the standalone State of New Mexico v. Meta enforcement case in Santa Fe, the State of Tennessee v. Meta consumer-protection trial in Nashville, the European Commission's Digital Services Act investigation in Brussels, and Bits of Freedom v. Meta in Amsterdam, where a Dutch court has already ordered Meta to make a chosen non-profiled feed persist when the user closes and reopens the app. They share defendants and evidence, but a verdict in one does not decide the others, and a Dutch order binds nothing in an American court.",
       },
     },
     {
@@ -73,7 +74,7 @@ const FAQ_JSON_LD = {
       name: "What were the New Mexico and California jury verdicts against Meta?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Two juries have ruled. In New Mexico, a Santa Fe jury awarded $375 million in civil penalties in March 2026 in a child-safety case; a separate judge-decided phase is weighing about $953 million more plus product-design changes. In California, the K.G.M. jury awarded $6 million (70 percent Meta, 30 percent Google) in March 2026. Meta has said it will appeal the New Mexico verdict, and both defendants have filed notices of appeal in California; neither verdict has been reviewed by an appellate court.",
+        text: "Two juries have ruled. In New Mexico, a Santa Fe jury awarded $375 million in civil penalties in March 2026 in a child-safety case, and on August 6, 2026 the court entered final judgment adding a $567 million abatement fund and a five-year order on minors' accounts, for $942 million in total; the court granted no abatement relief against Meta's recommendation algorithms. In California, the K.G.M. jury awarded $6 million (70 percent Meta, 30 percent Google) in March 2026. Meta has said it will appeal the New Mexico verdict, and both defendants have filed notices of appeal in California; neither verdict has been reviewed by an appellate court.",
       },
     },
   ],
@@ -89,7 +90,7 @@ export default function LawsuitsPage() {
     "@type": "Article",
     headline: "The social media addiction lawsuits, explained",
     description:
-      "Five proceedings, four numbers people keep confusing, and the question underneath all of it: when you tap the brake, does anything actually stop?",
+      "Six proceedings, four numbers people keep confusing, and the question underneath all of it: when you tap the brake, does anything actually stop?",
     url: `https://de-amplify.com${PATH}`,
     image: `https://de-amplify.com${PATH}/opengraph-image`,
     datePublished: "2026-07-16",
@@ -118,6 +119,7 @@ export default function LawsuitsPage() {
               the lawsuits &middot; the record, kept honest
             </p>
           </div>
+          <Toc markdown={markdown} />
           <ProposalContent markdown={markdown} />
         </div>
       </main>
