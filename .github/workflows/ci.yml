@@ -19,34 +19,46 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Weekly, Mondays, matching dependabot.yml. Without it the audit job only ran
+  # when someone pushed, so main's last run (2026-08-29) stayed green through a
+  # month of critical Next.js advisories that nothing ever re-checked. Only the
+  # `staleness` job runs on the schedule: it is the only one whose answer can
+  # change without a commit.
+  schedule:
+    - cron: "0 14 * * 1"
 
+# The event is part of the group so the weekly run on main and a push to main
+# never share one. With a shared group, cancel-in-progress let whichever started
+# second cancel the other, and a cancelled push run shows no result for its
+# commit.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  # TWO JOBS, ON DIFFERENT NODE VERSIONS, AND THE SPLIT IS THE POINT.
+  # ONE NODE VERSION, READ FROM ONE PLACE. Every job takes its Node version from
+  # `engines.node` in package.json, which is also what Railpack reads for the
+  # production build. CI used to hardcode 20 here (copying a nixpacks.toml pin)
+  # and 22 in the guard job (for a type-stripping flag), so the versions could
+  # and did disagree. Now they cannot: changing the runtime is one edit, and CI
+  # verifies the same runtime production runs.
   #
-  # This job runs on Node 20 because that is what production runs
-  # (nixpacks.toml pins nodejs_20). Linting and building on any other version
-  # would mean CI could go green on a build Railway cannot reproduce, which is
-  # the same shape as every other bug in this repo's history: verified in an
-  # environment that is not the one that matters.
+  # npm ci here is what makes the lockfile the production pin. It fails if
+  # package.json and package-lock.json disagree, so on any green commit the two
+  # are in sync, and Railpack's `npm install` then resolves exactly the lockfile
+  # tree. A green build here is a build of the tree that ships.
   build:
-    name: lint and build (Node 20, matching production)
+    name: lint and build
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version-file: package.json
           cache: npm
 
-      # npm ci proves the lockfile tree. Production does NOT use it (railway.toml
-      # deletes the lockfile and installs fresh from the semver ranges), so this
-      # is the closest local approximation of a resolution Railway will redo from
-      # scratch, not a guarantee about it.
       - run: npm ci
 
       - name: lint
@@ -55,31 +67,32 @@ jobs:
       - name: build (typecheck + compile)
         run: npm run build
 
-  # The guard scripts run on Node 22 because `check:ledgers` passes
-  # --experimental-strip-types, which does not exist before Node 22.6. It needs
-  # that flag because it imports the real src/lib/distillations.ts rather than
+      # .railway/railway.ts is not part of the app and Railway does not read it
+      # at deploy time, so it is typechecked here rather than inside the
+      # production build, where an SDK type change could block a content deploy.
+      - name: check:iac (.railway/railway.ts typechecks against the railway SDK)
+        run: npm run check:iac
+
+  # `check:ledgers` imports the real src/lib/distillations.ts rather than
   # reimplementing the TLDR parser, which is deliberate: a checker with its own
-  # parser can disagree with the build and silently pass.
-  #
-  # So the repo's `engines` field (>=20) is right about the APP and wrong about
-  # this one dev script. Production never runs it, so the mismatch costs nothing
-  # there, but it cost a red CI run on the very first execution of this
-  # workflow, which is exactly what a first execution is for.
+  # parser can disagree with the build and silently pass. Node 26 strips types
+  # natively, so it runs as plain `node` with no flags.
   #
   # fetch-depth: 0 is load-bearing HERE and not in the build job: check:dates
   # compares the committed manifest against real git author dates, and a shallow
   # clone would report drift on every path.
   guards:
-    name: the drift guards (Node 22, for --experimental-strip-types)
+    name: the drift guards
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: package.json
           cache: npm
 
       - run: npm ci
@@ -94,6 +107,17 @@ jobs:
         run: npm run check:quotes
       - name: check:surfaces (share cards and structured data vs the record)
         run: npm run check:surfaces
+
+      - name: check:distillations (single-source files, internal consistency)
+        run: npm run check:distillations
+
+      - name: check:issues (standing threads, schema and index)
+        run: npm run check:issues
+
+      # Cheap, and it closes the most-repeated documentation defect in this repo:
+      # a guard that runs here while the lists a human reads do not mention it.
+      - name: check:guards (every guard is listed on every surface that lists guards)
+        run: npm run check:guards
 
       # The house-style sweep from CLAUDE.md. One exact codepoint per pattern
       # under the C locale: the naive bracket-class grep over-reports badly on
@@ -113,21 +137,31 @@ jobs:
           fi
           echo "house style OK."
 
-  audit:
-    # Deliberately a SEPARATE job. A dependency advisory is worth seeing on every
-    # PR, but it is not the PR author's fault and should not be the thing that
-    # blocks an unrelated content fix. No status checks are required on main, so
-    # this reports without gating. It exists because the sharp/libvips advisories
-    # sat in the production tree unnoticed: package.json's exact pins are the
-    # ONLY real production pins, since the lockfile is deleted before install.
-    name: dependency audit
+  staleness:
+    # Deliberately a SEPARATE job, and the only one that runs on the weekly
+    # schedule: both checks here can go red with no commit at all, because the
+    # world moved. A dependency advisory or a Node security release is worth
+    # seeing on every PR, but it is not the PR author's fault and should not be
+    # the thing that blocks an unrelated content fix. No status checks are
+    # required on main, so this reports without gating.
+    #
+    # npm audit exists because the sharp/libvips advisories sat in the
+    # production tree unnoticed; the lockfile it audits is the tree production
+    # installs. check:node exists because engines pins Node exactly (Railpack
+    # drops a range's floor), so no release ever arrives on its own and nothing
+    # else would say one was missed. That is how production ran end-of-life
+    # Node 20 for six months.
+    name: staleness (dependency audit, node security releases)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version-file: package.json
           cache: npm
       - run: npm ci
       - name: npm audit (high and above)
         run: npm audit --audit-level=high
+      - name: check:node (engines is not behind a security release on its line)
+        if: ${{ !cancelled() }}
+        run: npm run check:node

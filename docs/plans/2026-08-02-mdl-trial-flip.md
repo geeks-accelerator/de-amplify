@@ -1,7 +1,7 @@
 ---
 title: "Plan: the MDL 3047 trial tense flip (August 12 and August 18, 2026)"
 subtitle: "Every string on the site that becomes false when the Oakland trial starts, located in advance, so the pass is mechanical rather than archaeological."
-status: "Prepared 2026-08-02, before the event. PASS 1 APPLIED 2026-08-13. Pass 2 is still pending and fires on or after August 18, 2026. Apply it only after confirming openings actually happened."
+status: "Prepared 2026-08-02, before the event. PASS 1 APPLIED 2026-08-13. **PASS 2 APPLIED 2026-08-18**, after confirming from the court's own Civil Minutes (Dkt 550) that openings were held, which is the confirmation this file said to wait for. Every row of the Pass 2 file list is done, including the two hand-built surfaces that no content pipeline touches. This file is now the record of a completed flip, not a pending instruction. **CLOSED 2026-08-28 by the trial ending**: the Oakland trial this file was written to track finished on 2026-08-26 in an entered consent judgment, four days into evidence, and the surfaces this file enumerated were flipped a third time by the settlement pass documented in docs/plans/2026-08-28-settlement-and-audit-passes.md. That file inherits this one's method and applies it to the next dated event, the Compliance Date of 2027-02-27. The re-seed that carried it is documented in docs/plans/2026-08-18-single-source-to-primary.md, which went further than a tense flip: it took the trial claims to the docket and found that the widely reported $200 billion figure is Meta's revenue, not the states' demand."
 date: 2026-08-02
 site: "de-amplify.com"
 document: "Operational checklist. Adds no legal claims; every string below already exists on the site and this file only says where it is and what it becomes."
@@ -19,7 +19,7 @@ This is the same discipline the Tennessee re-seed needed on 2026-08-02 and did n
 
 Both come from the court's own filings, not from coverage, and both were re-confirmed on 2026-08-02:
 
-- **Tuesday, August 12, 2026: jury selection begins.** Captioned in a case-management order filed 2026-07-23 as "Bellwether Trials: August 12, 2026 / February 3, 2027."
+- **Tuesday, August 12, 2026: jury selection begins.** Set by a case-management order filed 2026-07-23, under a stacked "Bellwether Trials:" caption over the two dates. (This file, like the ledger and two pages, originally rendered that stacked caption as a slash-joined quotation; the caption is a block, not a sentence, and the reconstruction was corrected repo-wide on 2026-08-28.)
 - **Tuesday, August 18, 2026: openings and evidence.** Pretrial Order No. 3: "openings and evidence shall commence on Tuesday, August 18, 2026."
 - Meta's request to stay the trial was **denied** in Pretrial Order No. 6, filed 2026-07-20: "Meta's request to stay the trial in this case is DENIED."
 - Two interim dates precede them: **juror questionnaires expected complete August 4**, **hardship stipulations due August 9**. These are on the site (`content/lawsuits/mdl-3047.md`) and will quietly become past-tense trivia; they are not worth a pass of their own, but sweep them when doing pass 1.
@@ -44,6 +44,23 @@ Leave the ledger's TLDR variants alone at this pass. "Headed to an August 2026 t
 **On the evidence, stated at the tier it deserves, because this is the one thing the flip could get wrong.** The *dates* remain docket-sourced (Pretrial Order No. 3 and the July 23 case-management order, both already quoted on the pages). That jury selection *actually began* on August 12 is **courthouse reporting, not a docket minute entry**: the RECAP mirror of 4:22-md-03047 carries no minute entry for the proceeding, and an attempt to filter that docket for one could not be given a positive control, so its absence is a fact about the query and not about the record. What the docket does establish is that the schedule was never disturbed: entries through August 13 show live trial-eve practice (Meta's second updated exhibit list on August 12, oppositions on August 11 to a motion to preclude Bejar "at Trial", Pretrial Order No. 7 on disputed discovery designations on August 13) and no continuance or stay. Both pages say so in those terms rather than claiming a docket confirmation that was not obtained. **Upgrade this when the minute entry appears**, and note that Pass 2 should not repeat the shortcut: openings are the bigger claim.
 
 ## Pass 2: on or after August 18 (openings and evidence)
+
+> **APPLIED 2026-08-18.** Confirmation came from the court's own Civil Minutes for that day
+> (Dkt 550), which record the trial as held, a session of 5 hours 17 minutes, and Arturo Bejar as
+> the states' first witness. That is the docket-sourced confirmation this file required, rather
+> than courthouse reporting.
+>
+> **Every row below is done**, including the two the content pipelines cannot reach: the homepage
+> `Stat`, whose label read "at trial in August", and the `llms.txt` MDL line, which carried no
+> trial status while the Tennessee line did. Both were caught by re-reading this checklist after
+> the content pass, which is the argument for writing the checklist before the event.
+>
+> **One thing this file did not anticipate, and it is the important one.** The flip was written as
+> a tense change. Taking the same claims to the docket instead showed that the money section needed
+> a correction, not a tense: the $200 billion figure four outlets reported as the states' demand
+> appears in the states' own filing as **Meta's 2025 revenue**. A tense-only pass would have
+> published a false figure in the past tense. See
+> `docs/plans/2026-08-18-single-source-to-primary.md`, Part V.
 
 This is the real one. It touches all three content pipelines plus the hand-built homepage.
 
@@ -95,3 +112,36 @@ It also does not cover what happens **at** the trial. That is a re-seed, not a f
 ---
 
 *Provenance: written 2026-08-02 during a full-repo audit, from the strings actually present in the working tree on that date, and from the docket facts already recorded in `docs/distillations/mdl-3047.md`. The two trial dates were re-confirmed against reporting on 2026-08-02 and remain as the court set them. No claim on the site changes on the basis of this file.*
+
+---
+
+## Addendum, 2026-08-18 evening: the transcript prediction held, and an appeal turned up
+
+This plan closed with two forecasts about what comes after the flip. One is now tested and one is
+resolved from an unexpected direction. Neither reverses anything above.
+
+**"Federal court transcripts are purchasable through PACER rather than free, so a verified
+quote-bank of trial testimony may not be attainable at this project's standard." Correct so far.**
+The opening day's transcript is docket entry 540 and it is **not mirrored in the free archive**,
+re-probed 2026-08-18 with a passing positive control (entry 550, known present, returns HTTP 200).
+That is not an inconvenience, it is load-bearing: the transcript is the document that would settle
+whether the states ever asked for the widely reported $200 billion, and until it is read the MDL
+ledger publishes neither reading. **The plan predicted the constraint before there was testimony to
+apply it to, and the constraint arrived exactly where it said it would.**
+
+**What was attainable, and was not anticipated here, is the record around the testimony.** The
+court's own Civil Minutes (entry 550) are free, short, and settle three things the coverage
+disagreed about: that trial was held, its length, and that the states' first witness was Arturo
+Bejar. A minute entry is not a transcript and it is a court record. Worth remembering as a class:
+when the transcript is paywalled, ask what the clerk filed.
+
+**And an appeal surfaced that this plan had no reason to expect.** The Ninth Circuit filed a
+published opinion in this case on **2026-08-10**, eight days before openings, dismissing Meta's
+appeal from the Section 230 rulings for lack of jurisdiction and holding that Section 230 is "a
+defense to liability, not immunity from suit". It sits on the **trial** docket, at entry 541, not on
+an appellate one. A footnote also denies Meta's emergency motion to stay the trial as moot, which is
+a second refusal to stay this trial in a second court, and this plan's whole subject was whether the
+trial would happen as scheduled. **The flip's confirmation work would have found it for free had it
+walked the docket rather than only the dates.**
+
+*Recorded 2026-08-18 as a dated addendum. This plan's conclusions stand; this is what happened next.*

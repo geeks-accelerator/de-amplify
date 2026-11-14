@@ -1,7 +1,7 @@
 ---
 title: "Plan: section 7 and section 4 after the New Mexico judgment"
 subtitle: "A court tested this paper's central legal bet and split it. What that changes, what it confirms, and what must be verified before a word of the paper moves."
-status: "Prepared and APPLIED 2026-08-13. Sections 1, 4 and 7 of the policy paper were revised against the review copy and the body regenerated. This file is now the record of why, not a pending instruction."
+status: "Prepared and APPLIED 2026-08-13. Sections 1, 4 and 7 of the policy paper were revised against the review copy and the body regenerated. This file is now the record of why, not a pending instruction. ADDENDUM 2026-08-18: the New Mexico ledger gained an age-assurance section that bears directly on 7.2, and section 4 gained two comparative decisions. Neither changes this file's conclusions; both strengthen them. See the addendum at the end."
 date: 2026-08-13
 site: "de-amplify.com"
 document: "Operational and analytic checklist. It locates every affected string and states what it becomes; it does not pre-write the copy."
@@ -114,7 +114,7 @@ Section 7 and section 4 live in the **policy paper**, which is the review-copy p
 
    The hazard flagged in the earlier draft of this plan was real. Searches attribute a like-count holding to the **March 2026 CAADCA** ruling; that is wrong. The CAADCA opinion (No. 25-2366) was read and **contains no mention of like counts at all**, against 30 hits for "age estimation" as a positive control. SB 976 and CAADCA are different statutes in different cases before different district judges.
 
-3. **Check whether *Doe 1 v. Meta* went en banc. DONE: fully briefed and PENDING, neither granted nor denied.** The Ninth Circuit docket for No. 24-1672 reads: #50 (2026-04-28) opinion affirmed, concurrences by Berzon and R. Nelson; #51 (2026-05-12) petition for rehearing en banc; **#52 (2026-05-12) an order directing Meta to respond** within 21 days; #54 (2026-06-02) Meta's response. Last known filing 2026-06-02; docket current to 2026-08-10.
+3. **Check whether *Doe 1 v. Meta* went en banc. DONE: fully briefed and PENDING, neither granted nor denied.** **[SUPERSEDED 2026-08-20: DENIED on 2026-08-17, docket entry 55. Judge R. Nelson voted to deny; Judges W. Fletcher and Berzon recommended granting; no judge of the full court requested a vote, so it failed for want of a call for a vote rather than on a contested one. Section 4 of the paper is updated and the order is cached. See the third addendum below.]** The Ninth Circuit docket for No. 24-1672 reads: #50 (2026-04-28) opinion affirmed, concurrences by Berzon and R. Nelson; #51 (2026-05-12) petition for rehearing en banc; **#52 (2026-05-12) an order directing Meta to respond** within 21 days; #54 (2026-06-02) Meta's response. Last known filing 2026-06-02; docket current to 2026-08-10.
 
    The order calling for a response is the part worth noting: the Ninth Circuit does not order a response to a petition it means to deny. Section 4 now says the holding is current law and that the circuit is actively trying to undo it, quoting Berzon (joined by W. Fletcher) urging reconsideration en banc and Nelson, who wrote the opinion, saying it "will fall to the en banc court" to settle. That is more useful to a reader than any adjective about uncertainty.
 
@@ -133,3 +133,72 @@ This plan does not touch the scorecard. The seven-part test is the standard, and
 ---
 
 *Provenance: written 2026-08-13, prerequisite work completed the same day. The New Mexico judgment was read directly from the cached copy in `docs/distillations/sources/`; every quotation from it in this file was checked as a verbatim substring of that cache. Three Ninth Circuit opinions were fetched and read in full to verify the paper's existing characterizations, all of which hold: the CAADCA appeal (No. 25-2366, 2026-03-12), the SB 976 appeal (No. 25-146, 2025-09-09), and Doe 1 v. Meta (No. 24-1672, 2026-04-28). The Doe en banc posture comes from the Ninth Circuit docket, which is current to 2026-08-10. Two items remain secondary-sourced and are marked as such in the text: FSC v. Paxton and the FTC's February 2026 COPPA policy statement. Fetch and cache both before either appears on the site; the FTC statement in particular is quoted by the New Mexico court and deserves the same treatment as the Commission releases already cached in `sources/`.*
+
+---
+
+## Addendum, 2026-08-18: what the age-assurance distillation adds to 7.2
+
+This file concluded that age assurance is still a showstopper, but for a nameable reason with a
+nameable fix-holder, and that the binding constraint is statutory rather than constitutional.
+**Material distilled on 2026-08-18 supports that and sharpens it.** Nothing here reverses a
+conclusion above; this is a pointer so the next revision does not have to rediscover it.
+
+The New Mexico ledger now carries the order's age-assurance remedies at section (g.2), claims 49 to
+54, distilled from the judgment already cached in this repository. Three things matter to 7.2:
+
+1. **The court ordered nine measures and called the set "far from ideal or sufficient"** (claim 54, with claim 48). It adopted them because better options were outside its jurisdiction. Section 7.2 argues the constraint is real and locatable; here is a court locating it, on the record, while granting what it could. **A refusal shows a limit. A grant labelled inadequate shows the same limit from the inside.**
+2. **The most transferable measure is a default rule, not a detection rule** (claim 51): where the platform believes a user is under 13, or under 18 but cannot estimate precisely, it must treat them as being in that band unless and until they verify. That is a way of writing an age-assurance obligation that **does not require the platform to determine an age**, which is the exact thing 7.2 identifies as blocked. It deserves consideration as a drafting answer, not just as a case fact.
+3. **The COPPA constraint runs through the remedy as well as the reasoning** (claim 49): the two-year under-13 prediction model is ordered on reasonable best efforts "in light of COPPA limitations". The statutory blocker 7.2 names is visible in the operative text of the order, not only in the discussion.
+
+Separately, section 4 gained two comparative decisions on 2026-08-18, the French Conseil
+constitutionnel decision of 14 August 2026 and Australia's minimum-age duty. **Read together they
+say the workable instrument is calibrated, service-specific and operator-facing**, which is the same
+direction 7.2 points. If 7.2 is rewritten, those belong in the same breath.
+
+---
+
+## Second addendum, 2026-08-18 evening: a Ninth Circuit holding that touches section 4, not 7
+
+Recorded here because this file is the current home for "what the 2026 record does to the paper's
+legal sections", and because the temptation on reading it is to file it under 7.
+
+**It is a section 4 fact, not a section 7 one.** On 2026-08-10 the Ninth Circuit issued a published
+opinion in *People of the State of California v. Meta Platforms, Inc.*, No. 24-7032, dismissing
+Meta's appeal from the MDL 3047 Section 230 rulings for lack of appellate jurisdiction and holding
+that **Section 230 provides "a defense to liability, not immunity from suit"**. Section 4 already
+argued that Section 230 is "a liability shield the platform holds, not a source of legislative
+power"; this is direct, published, same-circuit support for that exact characterisation, and it has
+been added there.
+
+**Two things in it are worth flagging for whoever revises 7.**
+
+1. The opinion records that **"Meta does not identify any constitutional interests at stake"** in that appeal. Section 7 weighs how much constitutional risk a design-side obligation carries. It is worth knowing that the largest platform in this litigation, appealing on exactly the question of whether these claims can proceed, did not raise one. That is not a holding about the First Amendment and must not be written as one. It is a fact about what was argued, and it belongs in the same honest-limits register as everything else in 7.
+2. It arrived from a lead that was **wrong about its own subject**: the item was chased as "the Ninth Circuit disposition of Meta's First Amendment motion to dismiss", single-sourced to one newspaper. Anyone revising 7 from press coverage of appellate activity should assume the same failure mode is available, and read the opinion.
+
+**Nothing in 7.2 changes.** Age assurance remains the showstopper the first addendum describes, and
+the statutory constraint remains statutory. This is a note about where the new material goes, so the
+next revision does not spend its budget rediscovering that it goes somewhere else.
+
+---
+
+## Third addendum, 2026-08-20: the Doe 1 petition was denied
+
+Item 3 above recorded the en banc petition as fully briefed and pending. **It was denied on
+2026-08-17**, the day before the state attorneys general's trial opened, and the body of this file
+is left as written so the check that found it can be graded.
+
+The order is three sentences and the vote is the substance. Judge R. Nelson, who wrote the panel
+opinion, voted to deny. **Judges W. Fletcher and Berzon recommended granting.** The full court was
+advised and **no judge requested a vote**, so the petition failed for want of a call for one rather
+than on a contested vote.
+
+**What it does to section 4**, which is where this belongs and not section 7: the paper had hedged
+"build on it as current law, not as settled law", and that hedge is now discharged. Recommendation
+as publishing is settled Ninth Circuit law absent certiorari. The paper says so, and also says that
+a denial of rehearing is not an endorsement of the panel's reasoning and that two of the three
+judges who heard the case wanted it reheard.
+
+**Nothing in section 7 changes.** Age assurance remains the showstopper the first addendum
+describes, and the statutory constraint remains statutory. Recorded here because this file is the
+project's running record of what the 2026 legal record does to the paper's legal sections, and
+because item 3 above would otherwise stay wrong.

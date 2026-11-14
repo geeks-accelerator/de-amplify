@@ -284,7 +284,7 @@ Binding appellate precedent that a broken age gate is not a publishing decision.
 Two federal hearings plus live litigation.
 
 - **Senate Judiciary, September 16, 2025**, S.Hrg. 119-256, `https://www.govinfo.gov/content/pkg/CHRG-119shrg62328/html/CHRG-119shrg62328.htm` (FETCHED). Hawley to a parent witness: "So, you used every parental control tool available to you, and yet this still happened." Robbie Torney of Common Sense Media, on Meta AI: "There's no separate app, you can't turn it off, and the guardrails that Meta says that exist don't work in our testing." That is red-team testing, the closest thing in the federal record to the site's own self-test methodology.
-- **Hard deadline:** four stayed Character.AI cases carry a **July 31, 2026 status-report-or-dismissal date**. If this ledger is wanted, the posture will change within the week.
+- **Hard deadline:** four stayed Character.AI cases carry a **July 31, 2026 status-report-or-dismissal date**. If this ledger is wanted, the posture will change within the week. **[RESOLVED 2026-08-20, and the four are now named: `E.S.` and `Montoya` (D. Colo. 1:25-cv-02906 / 02907), `P.J.` (N.D.N.Y. 1:25-cv-01295), `A.F.` (E.D. Tex. 2:24-cv-01014). They REPORTED rather than dismissed; the stay continues to 2026-10-29. `Garcia` (M.D. Fla. 6:24-cv-01903) terminated 2026-01-07, which is the settlement landing. See the closed issue for the order text and for what was not established.]**
 - **Tier:** full standard, with the same no-platform-witness caveat the Bejar ledger already discloses.
 - **Hearsay score:** 9. Among the most clip-driven hearings in the set.
 
@@ -331,6 +331,20 @@ State AG cases were cross-noticed with MDL 3047, so deposition excerpts are on t
 - AP Archive pool footage of the Zuckerberg deposition as played in court, `https://www.youtube.com/watch?v=YqFwK6Kd9bM`, description fixes the date: deposition February 18, 2026, shown in court March 4, 2026.
 - Gavel-to-gavel video is paywalled at Courtroom View Network. nm.news restricts reuse.
 - `nmdoj.gov` returns 403 to automated fetches.
+
+### 5.1a Note added 2026-08-18: the Bejar deposition just became more interesting
+
+Section 5.1 lists a publicly filed Arturo Bejar deposition at `3252.20.pdf`. On 2026-08-18 the
+court's Civil Minutes recorded Bejar as **the states' first witness at the MDL trial** (claim 34 of
+`docs/distillations/mdl-3047.md`), and this project already distils his November 2023 Senate
+testimony as a hearing ledger.
+
+So one person now has **three separate records** in reach: sworn testimony to Congress, a sworn
+deposition sitting unsealed on the docket, and live trial testimony whose transcript is not in the
+free archive. A strengthening pass on the MDL ledger has a rare opportunity there and an obvious
+trap: the ledger already warns against conflating the 2023 hearing appearance with the 2026 trial
+appearance, and a deposition is a third thing again. Any pass that uses more than one of them must
+label which is which on every claim.
 
 ## 6. Verified negatives (do not spend time here)
 
@@ -385,6 +399,11 @@ The only rigorous work on feed controls is academic. A **NYU and Northeastern** 
 2. There is a ledger nobody else could write, and it is not about a single proceeding: **who has actually tested a control, and what did they find.** It would assemble Arcom, Coimisiún na Meán, AGCM, the Finnish and Dutch ombudsmen, ICPEN's 81% figure, the GPEN 25%-in-two-clicks figure, and the NYU/Northeastern 35-of-86, and it would end at the boundary above. That is a genuinely novel artifact and it is the strongest possible argument that the site's own test matters.
 
 ## 9. Open questions
+
+> **Two of these moved to `docs/issues/` on 2026-08-18**, both because they had real expiry dates
+> attached and this document is a dated snapshot rather than a queue: the Character.AI
+> status-report deadline that passed unchecked, and whether India's IT Amendment Rules were
+> notified. They are recorded below as found; the standing files are where they are now tracked.
 
 - **The May 13, 2026 GPO transcript.** Re-check periodically; publishing that retires the second tier-down.
 - ~~**Character.AI July 31, 2026 status-report deadline.** Four days from this document. Posture will change.~~ **THAT DATE HAS PASSED (checked 2026-08-02) and nobody looked.** The four stayed cases either reported or were dismissed on or about 2026-07-31; which of those happened is **not established**, because no pass has gone back to the docket. If candidate 4.9 is ever built, its posture section starts from scratch rather than from this document.

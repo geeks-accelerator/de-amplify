@@ -80,18 +80,6 @@ const POSTURE = ["pending", "requested", "weighing", "awaiting", "sought", "prop
 // Each entry needs a REASON. An allowlist without one is where a real defect hides.
 const POSTURE_ALLOW = [
   {
-    file: "src/app/lawsuits/tennessee-v-meta/opengraph-image.tsx",
-    word: "sought",
-    reason:
-      "Tennessee IS undecided: in trial, evidence began 2026-07-27. The card says 'design order sought', which is the accurate posture for a live case. Re-check when the Chancellor rules.",
-  },
-  {
-    file: "src/app/lawsuits/page.tsx",
-    word: "requested",
-    reason:
-      "The ~$1.4T FAQ answer exists to say that figure is 'a requested worst-case ceiling, not a judgment, a settlement, or an amount any court has endorsed'. The word is the point of the answer; removing it would make the entry less accurate, not more.",
-  },
-  {
     file: "src/app/lawsuits/page.tsx",
     word: "proposed",
     reason:
@@ -133,7 +121,22 @@ function figures(text) {
  */
 function corpusHasFigure(corpusText, n) {
   const bare = n.replace(".", "\\.");
-  return new RegExp(`\\$\\s?${bare}\\b`).test(corpusText);
+  // figures() strips thousands separators out of the SURFACE figure, so the corpus
+  // has to be read the same way or the two can never meet. Until 2026-08-28 it was
+  // not, and the bug was invisible because every figure this guard had ever checked
+  // was a short form ("$6M", "$567M", "~$1.4T") whose numeric core carries no commas.
+  // The first surface to name a full amount, the $16,680,647,753.21 consent judgment,
+  // failed against a corpus that stated exactly that number. Normalize only digit-
+  // group commas; everything else about the corpus is left alone, and the leading
+  // "$" stays required so a bare integer still cannot satisfy a money figure.
+  //
+  // Both forms are tested, never only the flattened one: "$567M" on a card is meant
+  // to match "$567,000,000.00" in a ledger, and it does so through the comma, which
+  // gives the \\b its boundary. Flattening alone would silently break that and every
+  // other short form this guard already relies on.
+  const re = new RegExp(`\\$\\s?${bare}\\b`);
+  const flat = corpusText.replace(/(?<=\d),(?=\d{3}\b)/g, "");
+  return re.test(corpusText) || re.test(flat);
 }
 
 // ---- self-test the matchers against known answers before trusting a clean run.
@@ -149,11 +152,17 @@ function corpusHasFigure(corpusText, n) {
   // check degrades into "does this number appear anywhere" and passes on any
   // paragraph number, claim number or date the ledger happens to contain
   const bare = corpusHasFigure("see page 567 of the order, and claim 6", "567");
-  if (!ok || !pos || neg || bare) {
+  // thousands separators, in both directions. The positive control is the exact
+  // shape that was silently failing; the negative one asserts the normalization
+  // does not glue unrelated digits together into a match.
+  const comma = corpusHasFigure("a maximum of $16,680,647,753.21 over ten years", "16680647753.21");
+  const commaNeg = corpusHasFigure("a maximum of $16,680,647,753.21 over ten years", "1668064775322");
+  if (!ok || !pos || neg || bare || !comma || commaNeg) {
     console.error(red("check:surfaces ABORTED: its own matcher failed the self-test."));
     console.error(`  figures() -> ${JSON.stringify(f)} (expected ${JSON.stringify(expect)})`);
     console.error(`  positive control ${pos} (want true), negative control ${neg} (want false)`);
     console.error(`  bare-integer control ${bare} (want false: a page number is not a dollar figure)`);
+    console.error(`  thousands-separator controls ${comma} (want true) / ${commaNeg} (want false)`);
     process.exit(1);
   }
 })();
@@ -215,6 +224,33 @@ if (failures.length) {
       "Editing the ledger to match a stale share card is the tempting wrong move.\n",
   );
   process.exit(1);
+}
+
+// EVERY ALLOWLIST ENTRY MUST STILL MATCH SOMETHING. Added 2026-08-20, when the $1.4T FAQ answer
+// was rewritten to stop calling that figure "requested" and this script went on printing the
+// entry excusing the word as though it were live. An allowlist is where a real defect goes to
+// hide, so an entry that excuses nothing is worse than clutter: it asserts a considered
+// justification for a posture claim that is not on the surface any more, and it makes the
+// allowlist look more deliberate than it is. Same shape as the index blind spot found in
+// check:issues the same day: the check reported a state that had stopped being true.
+{
+  const stale = POSTURE_ALLOW.filter((a) => {
+    const p = path.join(ROOT, a.file);
+    if (!fs.existsSync(p)) return true;
+    return !new RegExp(`\\b${a.word}\\b`, "i").test(fs.readFileSync(p, "utf-8"));
+  });
+  if (stale.length) {
+    console.error(red(`check:surfaces FAILED. ${stale.length} POSTURE_ALLOW entr(ies) no longer match anything.`));
+    for (const a of stale) {
+      console.error(`\n  "${a.word}" in ${a.file} is allowlisted and does not appear there.`);
+      console.error(`    reason on file: ${a.reason}`);
+    }
+    console.error(
+      "\nDelete the entry. An allowlist excusing a word that is not on the surface asserts a\n" +
+        "justification for nothing, and it is the place this repo has said real defects go to hide.\n",
+    );
+    process.exit(1);
+  }
 }
 
 console.log(

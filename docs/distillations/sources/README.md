@@ -69,12 +69,32 @@ holds court filings, agency documents, an appellate opinion, and two Dutch judgm
 It applies all five normalizations below at once, self-tests its own matcher against known answers
 before trusting it, treats a declared-but-missing cache or allowlist as a loud failure, and prints
 on every run which ledgers it does **not** cover **and which it covers only in part**. Coverage
-today is **432 spans across eight of eleven ledgers**: the four hearings and the EU proceedings in
-full, plus three scoped with `sections` to the parts a cache actually reaches (`new-mexico-v-meta`
-to its judgment-anchored section, `bits-of-freedom-v-meta` and `ftc-control-integrity` to their
-Claims and Quotes sections). The remaining three (`mdl-3047`, `california-state-bellwethers`,
-`tennessee-v-meta`) need an allowlist authored the way the Nov 2023 one was before they can be
-registered. Do not re-derive this check by hand.
+today is **572 spans across all 11 registered ledgers**, closed on 2026-08-18. **That bolded
+coverage line is load-bearing: `npm run check:quotes` recomputes both numbers on every run and
+fails if this sentence disagrees with the corpus.** It earned that treatment by drifting twice in
+its first day, written as 476 here and in two other prose homes hours before the count reached 483.
+Update it when registration changes; the checker will insist. The four hearings and the
+EU proceedings are checked in full; the other six are scoped with `sections` to the parts a cache
+actually reaches. **There are no unregistered ledgers left**, and the line the script used to print
+naming them is gone because there is nothing to name. Do not re-derive this check by hand.
+
+**Registering the last four caught six defects, one per cache and then some, which is the argument
+for doing it rather than a bonus.** In order: the MDL ledger quoted an exhibit by a title taken
+from the docket listing rather than from Meta's filing, and lowercased that filing's
+sentence-initial capital; the California ledger put its own comma inside a quotation of the court's
+case caption, and dropped the word `Judge` out of the notice's `Hon. Judge Carolyn B. Kuhl`. Every
+one of them is invisible at reading size and every one is a claim about what a court document says.
+The Tennessee ledger was clean, and registering it instead found a fault in a **cache**, which is a
+first (see the `Lbl` note below).
+
+**One ledger is guarded at four spans, deliberately, and the reason is the finding.**
+`california-state-bellwethers` covers JCCP 5255 in the Los Angeles Superior Court, and
+**California state court records are not in any free archive**: there is no RECAP for LASC and the
+Court of Appeal portal blocks automated lookups. The only primary this project can hold for that
+case is the court's own public notice, so the scope is section (a) and nothing else. That is not
+undone work, it is the shape of the evidence, and it is worth stating plainly because this is the
+case where the project once published "upheld on appeal" about a verdict no appellate court had
+reviewed.
 
 **Scoping is a blind spot, and on 2026-08-14 that blind spot was holding four real defects.** The
 FTC and Bits of Freedom ledgers were first registered scoped to `Quotes` only, on the reasoning
@@ -85,6 +105,33 @@ error,`, the Chitika order's `their choice(s), and shall remain` written as `the
 two more). Widening both to `["Claims (the ledger)", "Quotes"]` took coverage from 404 spans to 432
 and surfaced all four at once. **When scoping a ledger, scope to what the cache covers, not to
 where you expect the quotes to be**, and re-read the exclusion whenever the ledger grows.
+
+**It happened again on 2026-08-18, in the pass that was writing the rule down.** `mdl-3047` was
+registered with four cached docket documents and scoped to section (i), where the new trial-day
+quotes were. Section (e) had meanwhile acquired three claims quoting Dkt 473, whose cache was in
+that very list, and those claims carry the pass's most consequential correction: that the $200
+billion four outlets reported as the states' demand is Meta's own 2025 revenue. They were verified
+by nothing. Found by an audit, not by the check, because the check cannot see what it is scoped
+away from. Caching Meta's Dkt 455 the same day let section (e) be scoped in whole, and doing that
+caught two more defects immediately. **The rule has now failed twice in five days for the same
+reason: the scope gets written when the cache is added and never re-read when the ledger grows.**
+
+### The `Lbl` artifact, and why one Tennessee span cannot verify
+
+The Tennessee complaint cache carries the literal string `Lbl` **364 times**. It is a tagged-PDF
+list-label artifact: it prefixes most numbered paragraphs (`Lbl1.`, `Lbl2.`) and, at page breaks,
+appears as runs of standalone lines interleaved with the page footer. At paragraph 411 that lands
+mid-word, between `Instagram's "well-` and `being" related platform features`, with the statutory
+footer sitting in the gap.
+
+**This is a sixth failure mode, structurally identical to the GPO hyphenated line wrap and the
+court-filing line number, and no normalization reaches it**, because the interposed text is real
+page furniture rather than a predictable token. The affected span is recorded in the script's
+`KNOWN_DEVIATIONS` rather than in an allowlist, and the distinction matters: an allowlist entry
+asserts a span is deliberately not from the cached source, and this one is from it. Close it by
+re-extracting the complaint from the original PDF with labels suppressed. Grep `^Lbl` on any new
+tagged-PDF cache before trusting a clean run, the way `[GRAPHIC NOT AVAILABLE IN TIFF FORMAT]`
+should be grepped on any new GPO transcript.
 
 Every quoted span in each `hearing-*` distillation (ledger, reader summary, coverage note,
 and quote-bank) was verified as a verbatim, whitespace-normalized substring of that
@@ -121,7 +168,227 @@ scoping on every run, precisely so this list cannot become the authority and the
 Re-run 2026-07-24 after new quoted spans were added to the Nov 2023 ledger and to
 `content/hearings.md`; all resolve against `CHRG-118shrg60432.txt`.
 
+### European Commission press releases (added 2026-08-02, inventoried 2026-08-20)
+
+`ec-ip-26-312.txt`, `ec-ip-26-920.txt`, `ec-ip-26-1579.txt` and `ec-ip-26-1679.txt`: the four
+Commission releases behind `eu-dsa-proceedings.md`, named by their IP reference numbers.
+
+**They were absent from this inventory for eighteen days**, which is what prompted the
+two-directional check now in `check:quotes`. Their extraction trap is worth the entry on its own.
+**A plain fetch of a `presscorner` URL returns HTTP 200 and no article text.** The page is a
+JavaScript shell whose headline survives in meta tags, so a naive extraction yields a document with
+the right title and an empty body, which is a false success rather than a visible failure. The body
+is served as JSON by the Commission's own API at
+`.../presscorner/api/documents?reference=IP/26/1579&language=en` (field
+`docuLanguageResource.htmlContent`), and releases are located through
+`.../presscorner/api/search?language=en&text=...`.
+
+**Reference numbers are not chronological.** IP/26/312 is February 6 and IP/26/310 is February 9, so
+enumerating around a date does not work. Search instead.
+
+### The two allowlists added 2026-08-18
+
+`mdl-3047-quote-allowlist.txt` and `tennessee-quote-allowlist.txt`: drafter-prose allowlists for the
+two ledgers registered that day, each carrying its reasoning in its own header. Both are
+deliberately short. The MDL one holds a single entry, an outlet's paraphrase quoted precisely in
+order to record that it is **not** in Meta's filing; the Tennessee one holds three, none of which is
+a fidelity defect. **An allowlist is where a real defect goes to hide**, so a growing one is a
+warning rather than a convenience.
+
+### `ca9-2026-08-17-doe-1-v-meta-24-1672-rehearing-denied.txt` (added 2026-08-20)
+
+The Ninth Circuit's order denying rehearing en banc in *Doe 1 v. Meta Platforms*, No. 24-1672, filed
+2026-08-17, fetched from CourtListener/RECAP as docket entry 55. Three sentences, and the vote is
+the substance: Judge R. Nelson, who wrote the panel opinion, voted to deny, while Judges W. Fletcher
+and Berzon recommended granting, and no judge of the full court requested a vote.
+
+~~**No checker reads this file, and that is a real gap stated rather than hidden.**~~ **Closed
+2026-08-20.** That was true for two days, while the order's only consumer was section 4 of the policy
+paper, which is prose. The MDL ledger now cites it at claim 43, so the cache is registered against
+`mdl-3047` in `npm run check:quotes` and its two quoted spans are verified like every other. The
+gap was found by the `revisited` rule in `npm run check:issues`, which asked what had been done to
+each file the *Doe 1* issue declared as related and got no answer for the ledger.
+
+### `ag-press-conference-2026-08-18-asr.txt` (added 2026-08-20)
+
+**The first ASR transcript in this folder, and the only file here that no checker will ever read.**
+Machine transcription of the press conference three state attorneys general held on 2026-08-18 after
+the opening day of the MDL 3047 state trial, produced 2026-08-20 by AssemblyAI with speaker
+diarization from the PBS NewsHour recording (YouTube `KWppdXmS9Us`, 52:20). Its own header carries
+the full provenance, the speaker map and the reproduction commands.
+
+**It is quarantined by filename.** `scripts/check-quotes.mjs` refuses any declared source matching
+`-asr.txt`, with controls in both directions in its self-test. Verifying a quotation against a
+machine transcription would prove that two machines agree, not that a person said the words, and it
+would go green while doing it. Cite the recording with a timestamp and paraphrase; this is the same
+treatment the two Dutch judgments get for the same underlying reason, that the text in hand is not
+the words the speaker used.
+
+**Two findings came out of building it, and both are about sourcing rather than about this case.**
+
+- **The official channel published the shortest cut in the field.** The California Department of
+  Justice, whose office held the conference, posted 23:26 on its own channel (`N3FvvwxW64w`). That
+  version ends on an invitation to take questions and stops: the entire Q&A is missing. PBS
+  (52:20), Fox News (50:41) and KTVU (32:36) all carry more, and everything of evidentiary interest
+  is in the 29 minutes the official version omits. **Check the third-party recordings of a public
+  event even when the official one exists**, and compare durations before choosing which to keep.
+- **"Subtitles" is not the same as human-authored, and this repository had it written down wrong.**
+  `yt-dlp --list-subs` splits tracks into "automatic captions" and "subtitles", and the second was
+  treated here as the signal of a human transcript. PBS's uploaded track is listed under subtitles
+  and is plainly machine output: it renders Bonta's "and the Attorney General from New Jersey,
+  Jennifer Davenport" as "I'm the attorney general from New Jersey", which would make California's
+  AG New Jersey's, and it opens with a stray "I". **The distinction is how a track was attached, not
+  who wrote it.** AssemblyAI was the more accurate of the two on the same audio.
+
+**What makes the key passage usable at all is triangulation, not confidence.** The money exchange at
+32:24 to 34:59 was transcribed independently by three systems sharing no pipeline (AssemblyAI on the
+PBS audio, PBS's own uploaded track, and YouTube's automatic captions on the Fox recording). All
+three render the two load-bearing sentences the same way. A single ASR pass, however confident,
+would not have been enough to move a Tension in the MDL ledger.
+
 ## Court-filing caches (added 2026-07-25)
+
+### MDL 3047 docket documents (added 2026-08-18)
+
+Six documents from the docket of *People of the State of California v. Meta Platforms, Inc.*,
+No. 4:23-cv-05448-YGR (N.D. Cal.), fetched from CourtListener/RECAP: five trial-court filings and
+one Ninth Circuit opinion mirrored there as entry 541. All five extract cleanly with `pdftotext -layout`,
+and all carry the left-margin line numbers US court filings use, which the check strips anchored to
+line starts. Together they take `mdl-3047` from unregistered to guarded across sections (e) and (i).
+
+- `mdl-3047-2026-07-06-dkt455-penalty-opposition.txt`: Meta's opposition to the state attorneys
+  general's submission on penalties, filed 2026-07-06, 35 pages, filed by Covington & Burling.
+  **This is the source of the $1.4 trillion figure**, the most-quoted number on this site, and it
+  was cited by the ledger for a month before it was cached. Caching it on 2026-08-18 immediately
+  caught two defects that had been invisible: the ledger quoted the states' penalty exhibit by a
+  title read off the **docket listing** rather than by the title Meta's filing gives it ("Time Spent
+  Penalty Calculation for Teen Users"), and it had lowercased the filing's sentence-initial capital
+  in "A sanction of that size has no analog in the history of consumer protection enforcement."
+  **A citation is not a cache**, and the gap between them is where both of those lived.
+- `mdl-3047-2026-07-13-dkt473-penalty-disgorgement-reply.txt`: the AGs' reply on the penalty and
+  disgorgement charts, filed 2026-07-13. The document behind the correction that the widely reported
+  $200 billion is **Meta's 2025 revenue**, cited to its own Form 10-K at 61, and not a demand.
+- `mdl-3047-2026-08-16-dkt534-pretrial-order-8.txt`: Pretrial Order No. 8, filed 2026-08-16. Uses
+  "bifurcated" only of the exchange of witness binders, which is why the ledger does not publish a
+  bifurcated trial structure.
+- `mdl-3047-2026-08-18-dkt549-trial-protocol.txt`: the Stipulation and Updated Order Governing
+  Trial Protocol, entered 2026-08-18.
+- `mdl-3047-2026-08-18-dkt550-civil-minutes.txt`: the court's Civil Minutes for the opening trial
+  day. Small and load-bearing: it is the record that trial was held, that the session ran 5 hours
+  17 minutes, and that the states' first witness was Arturo Bejar.
+- `mdl-3047-2026-06-29-ecf3212-pretrial-order-3.txt`, `mdl-3047-2026-07-13-ecf3258-joint-trial-stipulations.txt`,
+  `mdl-3047-2026-07-20-ecf3284-pretrial-order-6.txt`, `mdl-3047-2026-07-23-ecf3295-cmo-36.txt`: the four MDL
+  orders and stipulations that section (h) of the ledger had been **quoting since 2026-07-25 without any of
+  them being cached**. Read on the docket that day, cited by ECF number, never stored. Six real quotations of
+  real documents, none of them checkable, and the gap was invisible because section (h) was outside the
+  checker's `sections` scope. All four fetched from CourtListener/RECAP and cached 2026-08-28 when the scope
+  widened. Clean extractions. **Widening that scope immediately found two defects in those six spans**, both
+  recorded in the ledger: CMO 36's calendar caption is a *stacked block* (`Bellwether Trials:` over two dates)
+  that the ledger had quoted as a slash-joined single line, which is a reconstruction rather than a quotation;
+  and a span from the joint status report had its source em-dashes silently replaced with a comma to fit the
+  house style, inside the quotation marks.
+- `mdl-3047-2026-08-03-jpml-pending-actions.txt`, `mdl-3047-2026-07-01-jpml-pending-actions.txt`,
+  `mdl-3047-2026-06-01-jpml-pending-actions.txt`: the JPML Pending MDL Dockets by Actions Pending reports for
+  August 3, July 1 and June 1, 2026. August gives MDL 3047 as **3,137 pending / 3,312 historical**; July and
+  June carry the 2,893/3,068 and 2,664/2,839 the ledger has cited since mid-July, re-verified and finally
+  cached 2026-08-28 (they had been cited-but-not-cached, this folder's recurring sin). **Two access traps.**
+  The filename is dated by publication day, not the 1st: June and July are `June-1`/`July-1` but August is
+  `August-3`, so a guessed `August-1-2026` 404s and looks like "no report exists"; read the index at
+  `https://www.jpml.uscourts.gov/pending-mdls-0`, which names the current file. And **the host returns HTTP
+  404, not 403, to requests whose User-Agent is the bare token `Mozilla/5.0`** (200 to a full browser string
+  or to no User-Agent at all; isolated 2026-08-28 with a three-trial matrix). A 404 for a bot-scented UA is a
+  false absence, and it briefly produced two wrong explanations in this very folder, "the Panel rotates old
+  reports off the site" and "the host requires a Referer header", both retracted the same day: nothing
+  rotated, and the Referer had merely ridden along with the full UA that was the actual fix.
+- `mdl-3047-2026-08-17-ecf3407-joint-status-report.txt`: the Joint Status Report Pursuant to CMO 36, MDL ECF
+  3407, filed 2026-08-17, answering the court's question about the X Corp., Discord and Roblox cases (23, 13
+  and 6 respectively, most of them stayed and outside discovery). Fetched from RECAP and cached 2026-08-28.
+- `mdl-3047-2026-08-28-oklahoma-cj-2023-180-docket.txt`: a docket export for the **Oklahoma** satellite AG case,
+  *No. CJ-2023-180*, Osage County District Court, taken from the Oklahoma State Courts Network (OSCN) on
+  2026-08-28. Not a court PDF: OSCN serves the docket as HTML, and this cache is its 191 dated entry rows,
+  extracted and stored with a provenance header. **Two things to know before citing it.** OSCN's own banner
+  says the information is **not an official record**, so entries are cited as docket events and nothing more.
+  And **OSCN's linked documents are TIFF images with no text layer** (a `pdftotext` extraction of the 2026-08-26
+  joint motion returns zero characters against a passing control), so they are pointers to a place in a record,
+  never a text to quote, the same rule this folder applies to ASR and to the Dutch judgments. Cached because
+  this is the one satellite docket of the fifteen that a script can read at all, and it shows the settlement
+  arriving in a state court on the day the federal judgment was entered.
+- `mdl-3047-2026-08-26-dkt572-joint-motion.txt`: the **Joint Motion to Enter Consent Judgment**
+  itself, AG-case Dkt 572, 14 pages, filed 2026-08-26. Cached on the 2026-08-28 audit because the
+  ledger's claim 44 cited "the motion itself (primary, cached)" while only its Exhibit 1 (the
+  agreement, below) was actually in this folder: a citation that says cached must point at a file
+  that exists here, and for a few hours it did not. Clean extraction, no artifacts.
+- `mdl-3047-2026-08-26-dkt576-consent-judgment.txt`: **META AND STATE ATTORNEYS GENERAL CONSENT
+  JUDGMENT**, AG-case Dkt 576 / MDL ECF 3451, signed by Chief Judge Yvonne Gonzalez Rogers and
+  entered 2026-08-26. This is the document that ends the states' case: it approves the settlement
+  "in all respects", enters "as a final judgment under Fed. R. Civ. P. 54 and 58", waives both
+  sides' appeals, and disclaims establishing "a standard of care" anywhere outside the settling
+  states. Fetched from CourtListener/RECAP 2026-08-28. **Read the extraction note below on the
+  N.D. Cal. template**; this file is one of the two that exposed it.
+- `mdl-3047-2026-08-26-dkt572-1-settlement-agreement.txt`: the **fully executed settlement
+  agreement**, filed 2026-08-26 as Exhibit 1 to the Joint Motion to Enter Consent Judgment
+  (Dkt 572-1), 130 pages. Every term the site describes comes from here: Exhibit B's payment
+  schedule, the Phase I / Phase II time-management split, the "Contingent Monetary Payment Trigger",
+  the definition of "Core Industry Members" as Snap, TikTok and YouTube, the injunctive terms and
+  the release carve-outs. Fetched from CourtListener/RECAP 2026-08-28. **The California Department of Justice publishes
+  a copy alongside its release, and the two are the same document but not the same file**: equal
+  size (1,538,381 bytes), 46 differing bytes of PDF metadata, and `pdftotext -layout` output that
+  is line-for-line identical, which is the comparison that matters for this cache and the one
+  actually run. An earlier draft of this entry said "byte-identical" on the strength of the equal
+  sizes; hashing them showed otherwise, which is the difference between checking and assuming
+  wearing the word "checked". Extraction is clean: `pdftotext -layout`, no `Lbl` artifacts, no
+  TIFF markers, no ligatures.
+- `mdl-3047-2026-08-26-dkt575-trial-order-3.txt`: Trial Order No. 3, filed 2026-08-26. Four pages,
+  and the one that records the mechanics: the court suspended the trial, granted the motion, and
+  ordered that "the trial is deemed vacated, and the jury shall be advised that they are each
+  discharged immediately." Also on the N.D. Cal. template.
+- `mdl-3047-trial-minutes-2026-08-19-to-08-26-combined.txt`: the Civil Minutes for the remaining
+  trial days, AG-case Dkt 560 (Aug 19), 561 (Aug 20), 571 (Aug 24), 573 (Aug 25) and 574 (Aug 26),
+  concatenated with `================ CIVIL MINUTES: AG-case docket entry <n> ================`
+  separators in the same style as the combined testimony files above. Together with Dkt 550 they
+  are the complete trial record: four days of evidence, one status conference, five witnesses, and
+  the 49-minute session at which the trial stopped. Fetched 2026-08-28.
+- `tennessee-2026-08-26-ag-settlement-release.txt`: the Tennessee Attorney General's press release
+  pr26-33, "Attorney General Skrmetti Announces Largest Big Tech Settlement in History",
+  2026-08-26, extracted from the page HTML and trimmed to the release body. The primary for
+  Tennessee's own account of the settlement that ended its Nashville trial: the $751,922,691.13
+  figure (which the release renders with a stray doubled dollar sign, "$ $751,922,691.13",
+  preserved because the cache is verbatim), the Children's Digital Protection Fund destination,
+  and the sentence placing the agreement at the end of "a lengthy trial against Meta in front of
+  Davidson County Chancellor Russell T. Perkins". Registered under `tennessee-v-meta` in
+  `npm run check:quotes` alongside the settlement agreement cache, which that ledger's section (g)
+  also quotes; one cache file serving two ledgers is deliberate and the checker verifies both
+  against the same bytes.
+- `mdl-3047-2026-08-26-ca-ag-settlement-release.txt`: the California Attorney General's press
+  release announcing the settlement, 2026-08-26, extracted from the page HTML and trimmed to the
+  headline and release body (the site chrome is not the record). Cached because the ledger quotes
+  it **against itself**: it describes a "proposed settlement, which remains subject to court
+  approval through entry of a consent judgment", which was true when written and was overtaken by
+  Dkt 576 the same day. It is also the source for the "bipartisan coalition of 51 attorneys
+  general" count and for the roster naming Michigan, Georgia, Missouri and North Dakota, the four
+  states that had withdrawn from the coalition in January 2025.
+- `mdl-3047-2026-08-10-ca9-24-7032-collateral-order-opinion.txt`: the Ninth Circuit's **published**
+  opinion in *People of the State of California v. Meta Platforms, Inc.*, No. 24-7032, filed
+  2026-08-10 and docketed in the trial court as entry 541 (MDL ECF 3398). Dismisses Meta's and
+  TikTok's appeals for lack of appellate jurisdiction, holding Section 230 is "a defense to
+  liability, not immunity from suit", and denies Meta's emergency stay motion as moot. This cache
+  was added by the pass that found the opinion (2026-08-18 evening) and this inventory entry was
+  added a pass later, which is its own small lesson: the file, the registration and the inventory
+  are three separate writes, and only the first two were guarded.
+
+### `ca-jccp5255-2026-02-13-public-notice.txt` (added 2026-08-18)
+
+The Los Angeles Superior Court's own public notice for Social Media Cases (JCCP 5255), Feb 13 2026,
+covering the courtroom seating lottery for the trial. Three and a half kilobytes of text, and it is
+**the only primary document this project can hold for the entire California proceeding**: there is
+no free archive of LASC records and the Court of Appeal portal blocks automated lookups. It
+establishes the court, the department, the judge and the caption, and nothing else, which is why
+`california-state-bellwethers` is scoped to section (a) and guarded at four spans. Caching it caught
+two defects in those four: a comma inside a quotation of the case caption, and `Hon. Carolyn B.
+Kuhl` quoted where the notice reads "Hon. Judge Carolyn B. Kuhl".
+
+Note the notice's own headline typos the number as JCCP5225 while its body says JCCP5255. Left as
+found; it is the record.
 
 - `tennessee-2023-10-24-unredacted-complaint.txt`: the Tennessee Attorney General's civil
   enforcement complaint against Meta and Instagram, as unredacted and published by the AG on
@@ -133,6 +400,11 @@ Re-run 2026-07-24 after new quoted spans were added to the Nov 2023 ledger and t
   text that looks plausible. **This cache is the `-raw` extraction, which has zero doubling** but
   interleaves footnote markers into the body. Every quoted span in the Tennessee ledger was
   verified individually against this file.
+  **A second trap, found 2026-08-18 when the ledger was registered with `check:quotes`.** The `-raw`
+  extraction also carries the literal string `Lbl` **364 times**, a tagged-PDF list-label artifact
+  that prefixes most numbered paragraphs and, at page breaks, appears as runs of standalone lines
+  around the page footer. At paragraph 411 that lands mid-word and makes one faithful span
+  unverifiable. See the `Lbl` section under Verifying. Grep `^Lbl` on any new tagged-PDF cache.
 - `new-mexico-2026-08-06-final-judgment.txt`: the **final judgment** in *State of New Mexico ex rel.
   Torrez v. Meta Platforms, Inc.*, No. D-101-CV-2023-02838 (1st Jud. Dist. Ct.), captioned "Findings
   of Fact, Conclusions of Law, and Judgment, Order, and Decree of the Court", 68 pages, file-stamped
