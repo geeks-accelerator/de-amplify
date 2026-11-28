@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-28",
+  "generated": "2026-11-27",
   "modified": {
     "content/hearings.md": "2026-08-02",
     "content/lawsuits.md": "2026-08-28",
@@ -27,7 +27,7 @@
     "docs/proposals/2026-07-16-brake-integrity-pitch-parents.md": "2026-08-28",
     "docs/proposals/2026-07-16-brake-integrity-pitch-policymakers.md": "2026-08-28",
     "docs/proposals/2026-07-16-brake-integrity-pitch-press-organizers.md": "2026-08-28",
-    "src/app/page.tsx": "2026-08-28",
+    "src/app/page.tsx": "2026-11-27",
     "src/app/remixes/*.tsx": "2026-07-24",
     "src/app/report/*.tsx": "2026-08-14",
     "src/app/scorecard/*.tsx": "2026-08-28"
