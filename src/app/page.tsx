@@ -593,8 +593,10 @@ export default function Home() {
               the silent, centralized mechanism. That&apos;s why the fix is the{" "}
               <span className="text-signal">objective, not the detector</span>: change
               what the feed optimizes for, the wedges fall out with no classifier to
-              own, and &quot;did you change the objective?&quot; is something an outsider
-              can actually audit. A silent classifier&apos;s honesty never is.
+              own, and &quot;did the offered control work and persist?&quot; is something
+              an outsider can actually test. Proving the objective itself changed takes
+              mandated access, but a silent classifier&apos;s honesty can&apos;t be checked
+              either way.
             </p>
           </div>
         </section>
